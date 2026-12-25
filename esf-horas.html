@@ -3,7 +3,7 @@
 <!-- ESF Horas · app privada para apontar horas de trabalho. As horas ficam no telemóvel de quem a usa e, com senha, na base de dados própria (esf-url e esf-key).
      © 2026 André Maia. Todos os direitos reservados. O logótipo ESF é da ESF Hausmeisterservice GmbH.
      Tipo de letra: Poppins, © The Poppins Project Authors (Indian Type Foundry), licença SIL Open Font License 1.1. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n2B4Gp+H/hpM/xV6hh8CVaIj6BmiyIzl05grpayhE1E='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; manifest-src blob: data:; worker-src 'self'; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zgQTlU8Hq3HrD42Fsvrd/LS2+kqdly6vXWN21g4nMrA='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; manifest-src blob: data:; worker-src 'self'; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="esf-url" content="https://kjwxckmhqxspzcoketkb.supabase.co"><meta name="esf-key" content="sb_publishable_wI-4mLlDEvgNLi_m8h7U7w_2r0aZ17c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ESF Horas</title><meta name="description" content="App privada para apontar horas de trabalho."><meta name="author" content="André Maia"><meta property="og:title" content="ESF Horas"><meta property="og:description" content="App privada para apontar horas de trabalho.">
@@ -650,8 +650,11 @@ pt:{
   wT:'Winterdienst',wd:'Só para a neve e o sal. Não conta para a folha de horas.',wnew:'Novo registo',wed:'Corrigir registo',wday:'Dia',wfr:'Das',wto:'Às',wloc:'Local (opcional)',wlocp:'Rua ou cliente',wdone:'O que foi feito',wc:'Neve limpa',ws:'Sal ou Split espalhado',wuse:'Sacos gastos',wx:'Split com sal',wz:'Só sal',wnote:'Nota (opcional)',wdur:'Duração: {0} h',wh:'Horas',wem:'Ainda não há registos neste período.',
   wn:n=>n===1?'1 registo':n+' registos',wsea:'Inverno {0}',wpm:'Mês',wps:'Inverno todo',wdelq:'Apagar este registo?',wdelx:'{0}, das {1} às {2}.',edit:'Corrigir',wprev:'Semana anterior',wnext:'Semana seguinte',pprev:'Período anterior',pnext:'Período seguinte',minus:'Menos um saco',plus:'Mais um saco',wpdf:'PDF',
   e_wday:'Escolhe o dia.',e_wfut:'Este dia ainda não chegou.',e_bag:'Nos sacos põe só um número.',e_name:'Escreve o teu nome.',
+  /* gestor */
+  gest:'Gestor',gesth:'Uma senha à parte, que vê e altera tudo',gesti:'Também vê e altera estas horas.',gestq:'Criar conta de gestor',gestx:'Com esta senha vês e alteras as horas de {0} e podes mudar a senha dessa conta. Este telemóvel passa a ser o do gestor.',gestp:'Senha do gestor',gestb:'Criar',gestok:'Conta de gestor criada',gestj:'Já há uma conta de gestor. Sai e entra com essa senha.',pers:'quem aponta as horas',
+  hof:'Horas de {0}',pwof:'Senha de {0}',pwofh:'Dar uma senha nova',pwofx:'Quem usa esta conta tem de entrar outra vez com a senha nova. As horas não se perdem.',pwofok:'Senha de {0} mudada',pwme:'A minha senha',n_igual:'Essa senha já é da outra conta. Escolhe outra.',
   /* senha e internet */
-  pw:'Senha',pwn:'Senha nova',pwh:'Pelo menos 4 letras ou números. Aponta-a num sítio seguro.',pws:'Mostrar a senha',pwc:'Cria a tua senha',pwct:'Com ela entras em qualquer telemóvel. As tuas horas ficam guardadas também na internet, protegidas pela senha.',pwe:'Olá outra vez',pwet:'Escreve a tua senha para veres as tuas horas.',pwl:'Entra outra vez',pwlt:'Escreve a tua senha. As horas deste telemóvel não se perderam.',enter:'Entrar',
+  pw:'Senha',pwn:'Senha nova',pwh:'Pelo menos 4 letras ou números. Aponta-a num sítio seguro.',pws:'Mostrar a senha',pwc:'Cria a tua senha',pwct:'Com ela entras em qualquer telemóvel. As tuas horas ficam guardadas também na internet, protegidas pela senha.',pwe:'Olá outra vez',pwet:'Escreve a tua senha para veres as horas.',pwl:'Entra outra vez',pwlt:'Escreve a tua senha. As horas deste telemóvel não se perderam.',enter:'Entrar',
   wait:'Um momento…',load:'A carregar as tuas horas…',retry:'Tentar outra vez',skip:'Usar já só neste telemóvel',
   n_errada:'Senha errada.',n_espera:'Muitas tentativas erradas. Espera 15 minutos e tenta outra vez.',n_curta:'A senha tem de ter pelo menos 4 letras ou números.',n_existe:'Já há uma senha criada. Entra com ela.',n_net:'Sem ligação. Vê se o telemóvel tem internet e tenta outra vez.',n_net2:'Não foi possível ligar. Vê a internet. Se estiver boa, a base de dados pode estar em pausa no Supabase.',n_db:'A base de dados não responde. Pode estar em pausa no Supabase.',n_falta:'Falta correr o ficheiro SQL no Supabase.',n_chave:'A chave do Supabase não está certa.',n_pedido:'Alguma coisa não correu bem. Tenta outra vez.',
   c_ok:'Tudo guardado na internet',c_busy:'A enviar…',c_off:'Sem internet',c_wait:'Por enviar',c_auth:'Falta entrar com a senha',c_none:'Só neste telemóvel',
@@ -706,7 +709,9 @@ de:{
   wT:'Winterdienst',wd:'Nur für Schnee und Salz. Zählt nicht zum Stundenzettel.',wnew:'Neuer Eintrag',wed:'Eintrag ändern',wday:'Tag',wfr:'Von',wto:'Bis',wloc:'Ort (optional)',wlocp:'Straße oder Kunde',wdone:'Was wurde gemacht?',wc:'Schnee geräumt',ws:'Salz oder Splitt gestreut',wuse:'Verbrauchte Säcke',wx:'Splitt mit Salz',wz:'Nur Salz',wnote:'Notiz (optional)',wdur:'Dauer: {0} Std.',wh:'Stunden',wem:'In diesem Zeitraum gibt es noch keine Einträge.',
   wn:n=>n===1?'1 Eintrag':n+' Einträge',wsea:'Winter {0}',wpm:'Monat',wps:'Ganzer Winter',wdelq:'Diesen Eintrag löschen?',wdelx:'{0}, von {1} bis {2}.',edit:'Ändern',wprev:'Vorherige Woche',wnext:'Nächste Woche',pprev:'Vorheriger Zeitraum',pnext:'Nächster Zeitraum',minus:'Ein Sack weniger',plus:'Ein Sack mehr',wpdf:'PDF',
   e_wday:'Wähle den Tag.',e_wfut:'Dieser Tag kommt erst noch.',e_bag:'Bei den Säcken nur eine Zahl eintragen.',e_name:'Gib deinen Namen ein.',
-  pw:'Passwort',pwn:'Neues Passwort',pwh:'Mindestens 4 Buchstaben oder Zahlen. Notiere es an einem sicheren Ort.',pws:'Passwort anzeigen',pwc:'Lege dein Passwort fest',pwct:'Damit meldest du dich auf jedem Handy an. Deine Stunden werden auch im Internet gespeichert, geschützt durch das Passwort.',pwe:'Willkommen zurück',pwet:'Gib dein Passwort ein, um deine Stunden zu sehen.',pwl:'Melde dich neu an',pwlt:'Gib dein Passwort ein. Die Stunden auf diesem Handy sind nicht verloren.',enter:'Anmelden',
+  gest:'Administrator',gesth:'Ein eigenes Passwort, das alles sieht und ändert',gesti:'Sieht und ändert diese Stunden auch.',gestq:'Administrator-Konto anlegen',gestx:'Mit diesem Passwort siehst und änderst du die Stunden von {0} und kannst das Passwort dieses Kontos ändern. Dieses Handy gehört dann zum Administrator.',gestp:'Passwort des Administrators',gestb:'Anlegen',gestok:'Administrator-Konto angelegt',gestj:'Es gibt schon ein Administrator-Konto. Melde dich ab und mit diesem Passwort wieder an.',pers:'der Person',
+  hof:'Stunden von {0}',pwof:'Passwort von {0}',pwofh:'Neues Passwort vergeben',pwofx:'Wer dieses Konto nutzt, muss sich mit dem neuen Passwort neu anmelden. Die Stunden bleiben erhalten.',pwofok:'Passwort von {0} geändert',pwme:'Mein Passwort',n_igual:'Dieses Passwort gehört schon zum anderen Konto. Wähle ein anderes.',
+  pw:'Passwort',pwn:'Neues Passwort',pwh:'Mindestens 4 Buchstaben oder Zahlen. Notiere es an einem sicheren Ort.',pws:'Passwort anzeigen',pwc:'Lege dein Passwort fest',pwct:'Damit meldest du dich auf jedem Handy an. Deine Stunden werden auch im Internet gespeichert, geschützt durch das Passwort.',pwe:'Willkommen zurück',pwet:'Gib dein Passwort ein, um die Stunden zu sehen.',pwl:'Melde dich neu an',pwlt:'Gib dein Passwort ein. Die Stunden auf diesem Handy sind nicht verloren.',enter:'Anmelden',
   wait:'Einen Moment…',load:'Deine Stunden werden geladen…',retry:'Nochmal versuchen',skip:'Vorerst nur auf diesem Handy',
   n_errada:'Falsches Passwort.',n_espera:'Zu viele falsche Versuche. Warte 15 Minuten und versuche es wieder.',n_curta:'Das Passwort braucht mindestens 4 Buchstaben oder Zahlen.',n_existe:'Es gibt schon ein Passwort. Melde dich damit an.',n_net:'Keine Verbindung. Prüfe das Internet und versuche es wieder.',n_net2:'Keine Verbindung möglich. Prüfe das Internet. Ist es in Ordnung, ist die Datenbank bei Supabase vielleicht pausiert.',n_db:'Die Datenbank antwortet nicht. Vielleicht ist sie bei Supabase pausiert.',n_falta:'Die SQL-Datei muss noch in Supabase ausgeführt werden.',n_chave:'Der Supabase-Schlüssel stimmt nicht.',n_pedido:'Das hat nicht geklappt. Versuche es nochmal.',
   c_ok:'Alles im Internet gespeichert',c_busy:'Wird gesendet…',c_off:'Kein Internet',c_wait:'Noch nicht gesendet',c_auth:'Anmeldung fehlt',c_none:'Nur auf diesem Handy',
@@ -764,6 +769,8 @@ let N={st:'',at:0,why:'',run:0,again:0,fail:0,tm:0};
 function link(){try{const o=JSON.parse(localStorage.getItem(KL)||'null');return o&&typeof o.t==='string'?o:null}catch(e){return null}}
 function setLink(o){try{if(o)localStorage.setItem(KL,JSON.stringify(o));else localStorage.removeItem(KL);return true}catch(e){return false}}
 const signed=()=>!!LIGA&&!!link();
+/* Duas contas: quem aponta as horas e o gestor. As horas são as mesmas; g=1 diz que este telemóvel entrou como gestor, m se já há gestor (0 = ainda não) */
+const boss=()=>signed()&&!!link().g;
 
 /* Um pedido. Devolve sempre um objeto; {error} diz o que correu mal. */
 async function call(fn,body,ms){
@@ -796,7 +803,7 @@ async function sync(){
       if(r.error==='sessao'){setLink(null);N.st='auth';clearTimeout(slow);relog();return false}
       if(r.error||typeof r.n!=='number'){N.why=r.error||'pedido';N.fail++;break}
       const cur=read()||S;ch=ch.concat(absorb(cur,sent,r.itens));if(!keepS(cur)){N.why='cheio';N.fail++;break}
-      L.n=r.n;L.at=Date.now();setLink(L);N.at=L.at;
+      L.n=r.n;L.at=Date.now();L.m=r.gestor?1:0;setLink(L);N.at=L.at;
       if(!r.mais&&!Object.keys(S.q).length){good=true;break}
     }
   }finally{clearTimeout(slow);N.run=0}
@@ -854,7 +861,7 @@ const ic=n=>'<svg class="i i-'+n+'" viewBox="0 0 24 24" aria-hidden="true" focus
 const tl=(n,c)=>'<i class="tl '+(c||'tW')+'">'+ic(n)+'</i>';
 
 /* ===== Estado ===== */
-const KEY='esf.horas',VER='2.0',$=s=>document.querySelector(s);
+const KEY='esf.horas',VER='2.1',$=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S=null,V=null,F=null,G=null,WF=null,TD=today(),BIP=null,BAD=0,KEPT=0,BLOCK=0,DLG=null,HD=0,HT=0,BUSY=0,TT=0;
 const L0=/^de/i.test(navigator.language||'')?'de':'pt',lg=()=>(S&&S.lang)||L0;
@@ -877,7 +884,7 @@ function read(){
   BAD=1;return null;
 }
 /* Volta a receber tudo o que está na internet */
-function again0(){const L=link();if(L)setLink({t:L.t,n:0,at:L.at||0})}
+function again0(){const L=link();if(L){L.n=0;setLink(L)}}
 /* Cada gravação parte do que está guardado neste momento, para dois separadores abertos não apagarem o trabalho um do outro. */
 function commit(f,old){
   const o=read()||(S?JSON.parse(JSON.stringify(S)):fresh()),P=picture(o);f(o);const ch=stamp(P,o,Date.now(),old);
@@ -939,9 +946,10 @@ function weekCell(q,i){
   const c=calc(S,q),on=q===V.k,ms=!c.t&&c.work&&q<=TD&&q>=firstDay(S),mark=c.t==='W'?hm(c.wk):c.t?ic(c.t):ms?'<u></u>':'';
   return`<button type="button" id="wd${i}" class="wd${on?' on':''}${c.t?' has':''}${q===TD?' td':''}" data-a="day" data-v="${q}"${on?' aria-current="date"':''} aria-label="${esc(WDL[lg()][i]+', '+dl(q)+', '+state(q,c))}"><span>${WDS[lg()][i]}</span><b>${+q.slice(8)}</b><i>${mark}</i></button>`;
 }
+const first1=()=>(S.name||'').trim().split(/\s+/)[0],who=()=>first1()||t('pers');
 function hero(){
-  const w=week(S,V.k);let c='';for(let i=0;i<7;i++)c+=weekCell(plus(w.a,i),i);const n=(S.name||'').trim().split(/\s+/)[0],p=w.x?Math.min(100,Math.round(w.h/w.x*100)):w.h?100:0;
-  return`<section class="hero"><div class="gh"><div><h1>${n?t('hey',esc(n)):t('hey0')} <span aria-hidden="true">👋</span></h1><p>${dws(TD)}</p></div><span>${arr('bp','week',-1,t('wprev'))}${arr('bn','week',1,t('wnext'))}</span></div><div class="wk">${c}</div>
+  const w=week(S,V.k);let c='';for(let i=0;i<7;i++)c+=weekCell(plus(w.a,i),i);const n=first1(),p=w.x?Math.min(100,Math.round(w.h/w.x*100)):w.h?100:0;
+  return`<section class="hero"><div class="gh"><div><h1>${boss()?n?t('hof',esc(n)):t('gest'):`${n?t('hey',esc(n)):t('hey0')} <span aria-hidden="true">👋</span>`}</h1><p>${dws(TD)}</p></div><span>${arr('bp','week',-1,t('wprev'))}${arr('bn','week',1,t('wnext'))}</span></div><div class="wk">${c}</div>
 <div class="pr"><span>${t('wkn',weekNo(V.k))}</span><b>${hm(w.h)} / ${hm(w.x)} ${t('h')}</b></div><div class="bar"><i style="width:${p}%"></i></div></section>`;
 }
 const PZ=[0,15,30,45,60];
@@ -1077,10 +1085,10 @@ function vWin(){
 const vacText=y=>{const e=S.vac[y],u=vacUsed(S,y);return e===undefined?(u?t('dn',u)+'.':''):t('used',num(u),num(Math.round((e-u)*10)/10))+'.'};
 const li=(id,i,c,h,x,a,v)=>`<button type="button" class="li" id="${id}" data-a="${a}"${v?` data-v="${v}"`:''}>${tl(i,c)}<span><b>${h}</b>${x?`<small>${x}</small>`:''}</span>${ic('r')}</button>`;
 function vMore(){
-  const h=S.sch[S.sch.length-1],cy=+TD.slice(0,4),e=S.vac[cy],on=signed()&&S.on,n=(S.name||'?').trim().split(/\s+/),ini=((n[0]||'?')[0]+(n.length>1?n[n.length-1][0]:'')).toUpperCase();
-  return page(banner()+`<section class="hero me"><i class="av" aria-hidden="true">${esc(ini)}</i><div><h1>${esc(S.name||'–')}</h1><p${on?' id="clt"':''}>${on?cloudText():t('c_none')}</p></div></section>
-<section class="card ls"><h2>${t('nm1')}</h2>${li('m_nm','own','tW',t('name'),esc(S.name),'sheet','name')}${li('sc','d','tW',t('sch'),t('schh',h.s,h.e,h.p)+'<br>'+h.wd.map((x,i)=>x?WDS[lg()][i]:'').filter(Boolean).join(', '),'sched')}${li('m_vc','V','tV',t('vac'),e===undefined?t('vac0',cy):t('vacs',cy,t('dn',e)),'sheet','vac')}${li('m_cu','m','tX',t('cut'),S.cut?t('cutd',S.cut):t('cut0'),'sheet','cut')}</section>
-<section class="card ls"><h2>${t('nm2')}</h2><div class="li">${tl('web','tZ')}<span><b>${t('lang')}</b></span><div class="seg" role="group" aria-label="${esc(t('lang'))}">${[['pt','PT','Português'],['de','DE','Deutsch']].map(x=>`<button type="button" id="l_${x[0]}" aria-pressed="${lg()===x[0]}" data-a="lang" data-v="${x[0]}" aria-label="${x[2]}">${x[1]}</button>`).join('')}</div></div>${LIGA&&!on?li('m_mk','cno','tF',t(S.on?'enter':'mkpw'),t(S.on?'c_auth':'nopw'),'mkpw'):''}${li('m_bk','bk','tV',t('bk'),S.bk?t('bk1',ds(loc(S.bk))):t('bkh'),'sheet','bk')}${APP()?'':li('m_in','inst','tW',t('inst'),t('insth'),'inst')}${on?li('m_pw','key','tF',t('pwm'),'','sheet','pw')+li('m_ou','out','tK',t('out'),'','out'):''}</section>
+  const h=S.sch[S.sch.length-1],cy=+TD.slice(0,4),e=S.vac[cy],on=signed()&&S.on,bo=on&&boss(),m=on?link().m:undefined,n=(bo?t('gest'):S.name||'?').trim().split(/\s+/),ini=((n[0]||'?')[0]+(n.length>1?n[n.length-1][0]:'')).toUpperCase();
+  return page(banner()+`<section class="hero me"><i class="av" aria-hidden="true">${esc(ini)}</i><div><h1>${bo?t('gest'):esc(S.name||'–')}</h1><p${on?' id="clt"':''}>${on?cloudText():t('c_none')}</p></div></section>
+<section class="card ls"><h2>${bo?t('hof',esc(who())):t('nm1')}</h2>${li('m_nm','own','tW',t('name'),esc(S.name),'sheet','name')}${li('sc','d','tW',t('sch'),t('schh',h.s,h.e,h.p)+'<br>'+h.wd.map((x,i)=>x?WDS[lg()][i]:'').filter(Boolean).join(', '),'sched')}${li('m_vc','V','tV',t('vac'),e===undefined?t('vac0',cy):t('vacs',cy,t('dn',e)),'sheet','vac')}${li('m_cu','m','tX',t('cut'),S.cut?t('cutd',S.cut):t('cut0'),'sheet','cut')}${bo?li('m_pp','key','tF',t('pwof',esc(who())),t('pwofh'),'sheet','pp'):''}</section>
+<section class="card ls"><h2>${t('nm2')}</h2><div class="li">${tl('web','tZ')}<span><b>${t('lang')}</b></span><div class="seg" role="group" aria-label="${esc(t('lang'))}">${[['pt','PT','Português'],['de','DE','Deutsch']].map(x=>`<button type="button" id="l_${x[0]}" aria-pressed="${lg()===x[0]}" data-a="lang" data-v="${x[0]}" aria-label="${x[2]}">${x[1]}</button>`).join('')}</div></div>${LIGA&&!on?li('m_mk','cno','tF',t(S.on?'enter':'mkpw'),t(S.on?'c_auth':'nopw'),'mkpw'):''}${li('m_bk','bk','tV',t('bk'),S.bk?t('bk1',ds(loc(S.bk))):t('bkh'),'sheet','bk')}${APP()?'':li('m_in','inst','tW',t('inst'),t('insth'),'inst')}${on?li('m_pw','key','tF',t(bo?'pwme':'pwm'),'','sheet','pw')+(bo||m===undefined?'':m?`<div class="li" id="m_gi">${tl('own','tZ')}<span><b>${t('gest')}</b><small>${t('gesti')}</small></span></div>`:li('m_ge','own','tZ',t('gestq'),t('gesth'),'sheet','gest'))+li('m_ou','out','tK',t('out'),'','out'):''}</section>
 <section class="card ls"><h2>${t('firm')}</h2>${li('m_fi','firm','tW',FIRM.name,t('firmh'),'sheet','firm')}</section><footer><p>${t('priv')}</p><p>${t('foot').replace(' · ','<br>')}</p><p>${t('ver',VER)}</p></footer>`,'');
 }
 const loc=ms=>{const d=new Date(ms);return mk(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -1119,6 +1127,22 @@ const SHEET={
       ok:async()=>{const p=$('#q1').value;if(p.length<4)return t('n_curta');const L=link();if(!L)return t('c_auth');const r=await call('esf_senha',{p_tok:L.t,p_senha:p});if(r.error==='sessao'){setLink(null);setTimeout(relog,0);return true}return r.error?t('n_'+r.error):true}});
     if(a==='s'&&signed())toast(t('pwok'));
   },
+  /* Conta de gestor: cria-se uma vez, por quem já entrou, e este telemóvel passa a ser o do gestor */
+  async gest(){
+    const a=await ask({h:t('gestq'),x:t('gestx',who()),html:eye('q1',t('gestp'),'new-password',t('pwh')),b:[['s',t('gestb'),'go'],['',t('cancel')]],
+      ok:async()=>{const p=$('#q1').value;if(p.length<4)return t('n_curta');const L=link();if(!L)return t('c_auth');const r=await call('esf_gestor',{p_tok:L.t,p_senha:p});
+        if(r.error==='sessao'){setLink(null);setTimeout(relog,0);return true}
+        if(r.error||!r.tok)return t(r.error==='existe'?'gestj':'n_'+(r.error||'pedido'));
+        const M=link()||L;if(!setLink({t:r.tok,n:M.n||0,at:M.at||0,g:1,m:1}))return t('e_full');
+        call('esf_sair',{p_tok:L.t},6000);return true}});
+    if(a==='s'&&boss()){later(300);render(1);toast(t('gestok'))}
+  },
+  /* O gestor dá uma senha nova a quem aponta as horas */
+  async pp(){
+    const a=await ask({h:t('pwof',who()),x:t('pwofx',who()),html:eye('q1',t('pwn'),'new-password',t('pwh')),b:[['s',t('save'),'go'],['',t('cancel')]],
+      ok:async()=>{const p=$('#q1').value;if(p.length<4)return t('n_curta');const L=link();if(!L)return t('c_auth');const r=await call('esf_pessoa',{p_tok:L.t,p_senha:p});if(r.error==='sessao'){setLink(null);setTimeout(relog,0);return true}return r.error?t('n_'+r.error)||t('n_pedido'):true}});
+    if(a==='s'&&signed())toast(t('pwofok',who()));
+  },
   async firm(){
     const lnk=(i,a,b,u)=>`<a class="li" href="${u}"${/^http/.test(u)?' target="_blank" rel="noopener noreferrer"':''}>${tl(i)}<span><small>${a}</small><b>${esc(b)}</b></span></a>`,inf=(i,a,b)=>`<div class="li">${tl(i)}<span><small>${a}</small><b>${b}</b></span></div>`;
     await ask({h:FIRM.name,x:t('since'),html:`<div class="ls">${lnk('tel',t('call'),FIRM.tel,'tel:'+FIRM.telx)}${lnk('mail',t('mail'),FIRM.mail,'mailto:'+FIRM.mail)}${lnk('pin',t('addr'),FIRM.street+', '+FIRM.city,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(FIRM.name+', '+FIRM.street+', '+FIRM.city))}${lnk('web',t('web'),FIRM.web,'https://'+FIRM.web+'/')}${inf('fax',t('fax'),FIRM.fax)}${inf('own',t('own'),FIRM.owner)}${inf('W',t('srv'),t('srvn').split(',').join(', '))}</div>`,b:[['',t('close'),'pl']]});
@@ -1151,7 +1175,7 @@ async function doAuth(){
   const r=await call(isNew?'esf_criar':'esf_entrar',{p_senha:p.value},20000);a.busy=0;
   if(V.au!==a)return;
   if(!r.tok){if(r.error==='existe')a.m='in';a.e=r.error||'pedido';if(a.e==='nova'){a.m='new';a.e=''}const v=p.value;render();const q=$('#au_p');if(q){if(r.error!=='errada')q.value=v;q.focus()}a.e='';return}
-  if(!setLink({t:r.tok,n:0,at:0})){a.e='cheio';render();return}
+  if(!setLink({t:r.tok,n:0,at:0,g:r.papel==='gestor'?1:0})){a.e='cheio';render();return}
   if(name)commit(s=>{s.name=name});const o=read()||S;join(o);o.ok=1;o.skip=0;o.lang=lg();
   if(!keepS(o)){setLink(null);a.e='cheio';render();return}
   p.blur();V.au=null;V.local=0;BAD=0;N.st='busy';N.at=0;N.fail=0;V.tab='d';openDay(TD);keep();
