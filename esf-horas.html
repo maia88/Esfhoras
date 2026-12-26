@@ -2,9 +2,10 @@
 <html lang="pt" translate="no"><head><meta charset="utf-8">
 <!-- ESF Horas · app privada para apontar horas de trabalho. As horas ficam no telemóvel de quem a usa e, com senha, na base de dados própria (esf-url e esf-key).
      © 2026 André Maia. Todos os direitos reservados. O logótipo ESF é da ESF Hausmeisterservice GmbH.
+     Previsão do tempo e avisos oficiais: Deutscher Wetterdienst (DWD), pela API aberta Bright Sky.
      Tipo de letra: Poppins, © The Poppins Project Authors (Indian Type Foundry), licença SIL Open Font License 1.1. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zgQTlU8Hq3HrD42Fsvrd/LS2+kqdly6vXWN21g4nMrA='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; manifest-src blob: data:; worker-src 'self'; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
-<meta name="esf-url" content="https://kjwxckmhqxspzcoketkb.supabase.co"><meta name="esf-key" content="sb_publishable_wI-4mLlDEvgNLi_m8h7U7w_2r0aZ17c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gMMXOx1fawi/0jZcBVV6fx0D6dS6kXhgSBTys8JHwtk='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; manifest-src blob: data:; worker-src 'self'; connect-src 'self' https://*.supabase.co https://api.brightsky.dev; form-action 'none'; base-uri 'none'">
+<meta name="esf-ver" content="3.0"><meta name="esf-url" content="https://kjwxckmhqxspzcoketkb.supabase.co"><meta name="esf-key" content="sb_publishable_wI-4mLlDEvgNLi_m8h7U7w_2r0aZ17c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ESF Horas</title><meta name="description" content="App privada para apontar horas de trabalho."><meta name="author" content="André Maia"><meta property="og:title" content="ESF Horas"><meta property="og:description" content="App privada para apontar horas de trabalho.">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="google" content="notranslate"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
@@ -30,7 +31,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg2);scroll-padding:1rem 0 11.5rem}
 html.lock{overflow:hidden}
-.hero,.gr,.tabs,.ty,.ch,.seg,.yr,.res,.go,.sb,.db button,.av,input{-webkit-text-size-adjust:none;text-size-adjust:none}
+.hero,.gr,.tabs,.ty,.ch,.seg,.yr,.res,.go,.sb,.db button,.av,.wxd,input{-webkit-text-size-adjust:none;text-size-adjust:none}
 body{margin:0;background:linear-gradient(var(--bg),var(--bg2) 26rem) no-repeat var(--bg2);color:var(--ink);font:400 1rem/1.42 "ESF",system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
 button{background:none;border:0;padding:0;border-radius:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;text-align:center}
@@ -103,11 +104,19 @@ main{flex:1 0 auto;padding:.875rem 0 .5rem}
 .me{display:flex;align-items:center}
 .av{flex:none;width:min(3.25rem,16vw);height:min(3.25rem,16vw);border-radius:min(1.125rem,5.5vw);background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:min(1.1875rem,5.8vw);margin-right:min(.875rem,4vw)}
 .me>div{min-width:0}
+.fa{display:flex;align-items:flex-start;margin-top:.6875rem;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.2)}
+.fa b{flex:0 1 auto;font-size:min(.875rem,3.9vw);line-height:1.2;padding:.75rem .5rem 0 0;font-weight:500;color:#E9EDFF}
+.fa div{flex:1;display:flex;flex-wrap:wrap;justify-content:flex-end;min-width:0;margin:0 -.1875rem 0 0}
+.fa button{min-height:2.125rem;min-width:2.5rem;margin:.1875rem;padding:.125rem .6875rem;border-radius:1.0625rem;background:rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:min(.875rem,3.9vw);white-space:nowrap}
+.fa .on{background:#fff;color:#1B28C9}
+.sts+.pr{margin-top:.875rem}
 .tt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:2.25rem}
 .tt h2{flex:1 1 10rem;min-width:0;margin-right:.5rem}
 .tt em{font-weight:600;font-size:.8125rem;color:var(--V);background:var(--Vb);border-radius:1rem;padding:.25rem .6875rem}
 .hl{display:flex;align-items:flex-start;color:var(--F);font-weight:600;font-size:.9375rem;margin-top:.25rem}
 .hl .i{width:1.25rem;height:1.25rem;margin:.0625rem .4375rem 0 0}.hl span{min-width:0}
+.by{display:flex;align-items:flex-start;color:var(--mut);font-size:.875rem;margin-top:.25rem}
+.by .i{width:1.125rem;height:1.125rem;margin:.0625rem .375rem 0 0}.by span{min-width:0}
 .ty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(3rem,30%),1fr));grid-gap:min(.375rem,1.2vw);margin:.75rem -.375rem 0}
 .ty button{display:flex;flex-direction:column;align-items:center;min-width:0;padding:.375rem 0 .4375rem;border-radius:1.125rem;color:var(--mut)}
 .ty .tl{width:min(3.125rem,14vw);height:min(3.125rem,14vw);border-radius:1.0625rem;transition:transform .12s}
@@ -248,6 +257,24 @@ input::placeholder{color:var(--mut);opacity:.8;font-weight:400}
 .en .mu{color:var(--mut);font-size:.9375rem}.en .mu b{color:var(--ink)}
 .emp{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--mut);padding:1rem .5rem}
 .emp .i{width:2.75rem;height:2.75rem;color:var(--tint2);margin-bottom:.5rem;stroke-width:1.6}
+.L0{--c:var(--V);--cb:var(--Vb)}.L1{--c:var(--F);--cb:var(--tint)}.L2{--c:var(--F);--cb:var(--Fb)}.L3{--c:var(--K);--cb:var(--Kb)}.L4{--c:var(--Z);--cb:var(--Zb)}
+.wxh{display:flex;align-items:center}.wxh .tl{margin-right:min(.75rem,3.2vw)}.wxh>div{flex:1;min-width:0}.wxh h2{font-size:min(1.125rem,5.4vw)}.wxh p{color:var(--mut);font-size:.9375rem}
+.wx.L3 h2,.wx.L4 h2{color:var(--c)}
+.nb{white-space:nowrap}
+.wxr{display:flex;align-items:flex-start;margin-top:.6875rem}.wxr .i{color:var(--c);width:1.375rem;height:1.375rem;margin:.0625rem .625rem 0 .625rem}.wxr span{min-width:0}.wxr b{display:block;line-height:1.3}
+.wxr small{display:block}.wxr small:first-letter,.wxd b:first-letter{text-transform:uppercase}
+.wxd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:min(.375rem,1.6vw);margin-top:.875rem}
+.wxd>div{display:flex;flex-direction:column;align-items:center;min-width:0;padding:.5rem .125rem;border-radius:1rem;background:var(--cb);text-align:center;line-height:1.25}
+.wxd .L0{background:var(--tint)}
+.wxb{align-items:center;padding:.5rem .375rem .5rem .625rem}.wxb.L3,.wxb.L4{box-shadow:inset 0 0 0 1.5px var(--c),var(--sh)}
+.bt{flex:1;display:flex;align-items:center;min-width:0;min-height:3rem;text-align:left}.bt span{min-width:0}.bt b,.bt small{display:block}.bt b{line-height:1.25}
+.no{flex:none;width:2.625rem;height:2.625rem;border-radius:.875rem;display:flex;align-items:center;justify-content:center;color:var(--mut)}.no .i{width:1.25rem;height:1.25rem}
+.wxd b{display:block;font-size:min(.84375rem,3.6vw)}.wxd span{font-size:min(.875rem,3.8vw);white-space:nowrap}
+.wxd .i{color:var(--c);margin:.25rem 0}.wxd .L0 .i,.wxd .L1 .i{color:var(--mut)}
+.wxd em{font-weight:700;font-size:min(.84375rem,3.6vw);color:var(--c)}
+.wxs{display:block;margin-top:.75rem;font-size:.78125rem}.wx .tx{margin-top:.625rem;text-decoration:none}
+.wt.sm{min-height:3rem;justify-content:flex-start;color:var(--mut)}
+.sw small{display:block;font-weight:400}
 .bn{display:flex;align-items:flex-start;background:var(--card);border-radius:1.375rem;box-shadow:var(--sh);padding:.875rem;margin-bottom:.875rem}
 .bn .tl{margin-right:min(.75rem,3.2vw)}.bn>div{flex:1;min-width:0}
 .bn p{color:var(--mut);font-size:.9375rem;margin-top:.125rem}
@@ -356,15 +383,20 @@ function period(S,y,m){
 function extras(S,a,b){const L=[];for(let k=a;k<=b;k=plus(k,1)){const c=calc(S,k);if(c.ex>0)L.push({k,c,g:kind(c)})}return L}
 function firstDay(S){let f=S.t0;for(const k in S.days)if(k<f)f=k;return f}
 function month(S,y,m,now){
-  const o={rg:0,W:0,V:0,K:0,F:0,Z:0,miss:[],wk:0},st=firstDay(S);
+  const o={rg:0,x:0,W:0,V:0,K:0,F:0,Z:0,miss:[],wk:0},st=firstDay(S);
   for(let d=1,n=dim(y,m);d<=n;d++){
-    const k=mk(y,m,d),c=calc(S,k);o.rg+=c.reg+c.cr;o.wk+=c.wk;if(c.t)o[c.t]++;
+    const k=mk(y,m,d),c=calc(S,k);o.rg+=c.reg+c.cr;o.x+=c.x;o.wk+=c.wk;if(c.t)o[c.t]++;
     if(c.work&&!c.t&&k>=st&&k<now)o.miss.push(k);        // o dia de hoje ainda não está em falta
   }
   o.per=period(S,y,m);o.xl=extras(S,o.per[0],o.per[1]);o.ex=0;o.by={sa:0,so:0,fe:0,wk:0};
   for(const x of o.xl){o.ex+=x.c.ex;o.by[x.g]+=x.c.ex}
   o.later=S.cut?extras(S,mk(y,m,S.cut+1),mk(y,m,dim(y,m))).reduce((a,x)=>a+x.c.ex,0):0;
   return o;
+}
+/* Dias de trabalho ainda por registar, do princípio do mês passado até ontem: são os das folhas que ainda se podem corrigir */
+function missing(S,now){
+  const a=pk(now),p=a[1]?mk(a[0],a[1]-1,1):mk(a[0]-1,11,1),st=firstDay(S),L=[];
+  for(let k=st>p?st:p;k<now;k=plus(k,1))if(works(S,k)&&!S.days[k])L.push(k);return L;
 }
 const vacUsed=(S,y)=>{let n=0;for(const k in S.days)if(+k.slice(0,4)===y&&S.days[k].t==='V'&&works(S,k))n++;return n};
 
@@ -424,7 +456,8 @@ function winCheck(f,now){
 }
 
 /* ===== Dados guardados no telemóvel ===== */
-const fresh=()=>({app:'esf-horas',v:2,ok:0,name:'',lang:'',sch:[SCH()],cut:0,vac:{},days:{},win:{},t0:today(),su:{},del:{},q:{},on:0,skip:0,bk:0,bz:0,ih:0,iz:0});
+const CUT=20;                                                     // as horas extra contam do dia 21 ao dia 20
+const fresh=()=>({app:'esf-horas',v:3,ok:0,name:'',lang:'',sch:[SCH()],cut:CUT,vac:{},days:{},win:{},t0:today(),su:{},del:{},q:{},on:0,skip:0,bk:0,bz:0,ih:0,iz:0});
 const rec=(t,p,n)=>({t,p:p.map(x=>[x[0].slice(0,5),x[1].slice(0,5),Math.round(+x[2]||0)]),n:(n||'').trim().slice(0,120),u:0});
 const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),T5=s=>typeof s==='string'&&/^\d\d:\d\d$/.test(s)&&!isNaN(mins(s)),nr=(v,a,b,d)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b?v:d,str=(v,m)=>typeof v==='string'?v.slice(0,m):'';
 const WID_=/^[A-Za-z0-9-]{8,40}$/;
@@ -443,14 +476,16 @@ function okSch(L){
   if(!h.length)return null;h[0].f=ALWAYS;return h;
 }
 const okVac=n=>nr(n,0,99,-1)>=0;
+/* Até à versão 2.1 o fecho começava em «fim do mês». Quem nunca o escolheu à mão (hora até 2) passa para o dia 20; quem o escolheu fica como está */
+function cut20(S){if(S.cut||(S.su.cut||0)>2)return false;S.cut=CUT;S.su.cut=3;if(S.on)S.q['s:cut']=1;return true}
 /* Os dados da versão anterior ganham o que lhes falta */
-function upgrade(o){const f=fresh();if(!(o.v>=2)){o.su={name:2,cut:2,sch:2,t0:2};for(const y in o.vac)o.su['v'+y]=2}for(const k of['win','su','del','q'])if(!obj(o[k]))o[k]={};for(const k of['on','skip','bk','bz','ih','iz','ok','cut'])if(typeof o[k]!=='number')o[k]=f[k];for(const k of['name','lang'])if(typeof o[k]!=='string')o[k]='';o.v=2;return o}
+function upgrade(o){const f=fresh();if(!(o.v>=2)){o.su={name:2,cut:2,sch:2,t0:2};for(const y in o.vac)o.su['v'+y]=2}for(const k of['win','su','del','q'])if(!obj(o[k]))o[k]={};for(const k of['on','skip','bk','bz','ih','iz','ok','cut'])if(typeof o[k]!=='number')o[k]=f[k];for(const k of['name','lang'])if(typeof o[k]!=='string')o[k]='';cut20(o);o.v=3;return o}
 const sound=o=>obj(o)&&obj(o.days)&&obj(o.vac)&&isDay(o.t0)&&Array.isArray(o.sch)&&o.sch.length>0&&o.sch.every(h=>obj(h)&&Array.isArray(h.wd))
   &&Object.keys(o.days).every(k=>{const d=o.days[k];return isDay(k)&&obj(d)&&TY.indexOf(d.t)>=0&&Array.isArray(d.p)&&d.p.every(Array.isArray)})&&(o.win===undefined||(obj(o.win)&&Object.keys(o.win).every(i=>obj(o.win[i])&&isDay(o.win[i].d)&&T5(o.win[i].a)&&T5(o.win[i].b))));
 /* Uma cópia pode vir de qualquer lado. Devolve null se não for uma cópia desta app. */
 function clean(o){
   if(!obj(o)||o.app!=='esf-horas'||!obj(o.days)||!(+o.v>=1))return null;
-  const r=fresh();r.name=str(o.name,60);r.lang=o.lang==='de'?'de':'pt';r.cut=Math.round(nr(o.cut,0,28,0));if(isDay(o.t0))r.t0=o.t0;r.sch=okSch(o.sch)||r.sch;
+  const r=fresh();r.name=str(o.name,60);r.lang=o.lang==='de'?'de':'pt';r.cut=Math.round(nr(o.cut,0,28,0))||(o.v>=3?0:CUT);if(!r.cut)r.su.cut=4;if(isDay(o.t0))r.t0=o.t0;r.sch=okSch(o.sch)||r.sch;
   if(obj(o.vac))for(const y in o.vac)if(/^\d{4}$/.test(y)&&okVac(o.vac[y]))r.vac[y]=o.vac[y];
   for(const k in o.days){const d=isDay(k)?okDay(o.days[k]):null;if(d)r.days[k]=d}
   if(obj(o.win))for(const i in o.win){const w=WID_.test(i)?okWin(o.win[i]):null;if(w)r.win[i]=w}
@@ -484,7 +519,7 @@ function setU(S,k,u){const i=k.slice(2);if(k[0]==='d')S.days[i].u=u;else if(k[0]
 const picture=S=>{const o={};for(const k of allKeys(S)){const g=get(S,k);if(g)o[k]=[JSON.stringify(g.v),g.u]}return o};
 function stamp(P,S,now,old){
   const ch=[],N=picture(S);
-  for(const k in N)if(!P[k]||P[k][0]!==N[k][0]){setU(S,k,old&&!S.on?(k[0]==='s'?2:N[k][1]||1):Math.max(now,((P[k]?P[k][1]:S.del[k])||0)+1));delete S.del[k];ch.push(k)}
+  for(const k in N)if(!P[k]||P[k][0]!==N[k][0]){setU(S,k,old&&!S.on?(k[0]==='s'?4:N[k][1]||1):Math.max(now,((P[k]?P[k][1]:S.del[k])||0)+1));delete S.del[k];ch.push(k)}
   for(const k in P)if(!N[k]){const u=Math.max(now,(P[k][1]||0)+1);if(S.on)S.del[k]=u;if(k[0]==='s')delete S.su[k.slice(2)];ch.push(k)}
   if(S.on)for(const k of ch)S.q[k]=1;
   return ch;
@@ -498,7 +533,7 @@ function outbox(S,max){
 /* Guarda no telemóvel uma coisa que veio da internet */
 function put(S,it){
   if(!obj(it)||typeof it.k!=='string')return false;const k=it.k,i=k.slice(2),u=nr(it.u,0,9e15,0),x=it.x===true;
-  if(k[0]==='d'){if(!isDay(i))return false;if(x)delete S.days[i];else{const r=okDay(it.v);if(!r)return false;r.u=u;S.days[i]=r}}
+  if(k[0]==='d'){if(!isDay(i))return false;if(x)delete S.days[i];else{const r=okDay(it.v);if(!r)return false;r.u=u;if(it.w===2)r.w=2;S.days[i]=r}}
   else if(k[0]==='w'){if(!WID_.test(i))return false;if(x)delete S.win[i];else{const w=okWin(it.v);if(!w)return false;w.u=u;S.win[i]=w}}
   else if(k[0]==='s'){
     if(i==='name'&&!x&&str(it.v,60))S.name=str(it.v,60);else if(i==='cut'&&!x)S.cut=Math.round(nr(it.v,0,28,0));else if(i==='sch'&&!x){const h=okSch(it.v);if(!h)return false;S.sch=h}
@@ -645,6 +680,18 @@ const WDS={pt:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],de:DEW};
 const MOL={pt:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],de:DEM};
 const TXT={
 pt:{
+  /* 3.0: mês, dias por registar, quem mudou, neve e avisos */
+  mis:'Por registar',mleft:'Faltam {0} h',mfull:'Mês completo',mall:'Ver todos no mês',byg:'Alterado pelo gestor, {0}',
+  wxT:'Neve e gelo',wxl0:'Sem risco de neve ou gelo',wxl1:'Risco baixo de neve ou gelo',wxl2:'Risco médio de neve ou gelo',wxl3:'Risco alto de neve ou gelo',wxl4:'Risco muito alto de neve ou gelo',wxc0:'sem risco',wxc1:'risco baixo',wxc2:'risco médio',wxc3:'risco alto',wxc4:'risco muito alto',
+  wxr0:'Nas próximas 36 horas.',wxrs:'Neve, {0} cm',wxlt1:'menos de 1',wxrz:'Chuva que gela no chão',wxrg:'Gelo no chão provável',wxrc:'Ainda há neve ou gelo no chão',wxrc2:'Ter sal e pá à mão',wxro:'Aviso oficial: {0}',wxks:'neve',wxki:'gelo',wxa1:'Manhãs frias: atenção a zonas geladas.',
+  wxtd:'hoje',wxtm:'amanhã',wxn2:'agora, até {0}',wx2:'{0} até {1}',wxsrc:'Previsão do Deutscher Wetterdienst para 70599 Stuttgart, vista {0}. O risco é uma estimativa.',wxna:'Não foi possível ver os avisos oficiais: vê também no DWD.',wxlk:'Avisos oficiais do DWD',wxno:'Não foi possível ver a previsão agora.',
+  av:'Avisos no telemóvel',av_what:'Neve, gelo e dias por registar',av_on:'Avisos ligados neste telemóvel',av_x:'Chegam mesmo com a app fechada.',av1:'Neve e gelo',av1x:'Quando o risco é alto na zona da firma.',av2:'Dias por registar',av2x:'No dia {0} e no último dia do mês, às 18 h, só se faltar algum.',av2y:'No último dia do mês, às 18 h, só se faltar algum.',
+  av_go:'Ligar avisos',av_later:'Agora não',av_t:'Enviar um teste',av_off:'Desligar avisos',av_med:'Avisar também com risco médio',av_medx:'Pouca neve ou gelo no chão',av_inv:'Neve, gelo e dias por registar, mesmo com a app fechada.',
+  av_ok:'Avisos ligados. Deves ter recebido um agora.',av_late:'Avisos ligados. O de teste ainda vai a caminho.',av_fail:'Avisos ligados, mas o teste não chegou ({0}).',av_sent:'Teste enviado',av_offd:'Avisos desligados neste telemóvel',
+  av_skip:'Faltou a autorização. Toca outra vez em «Ligar avisos» e escolhe «Permitir».',av_sw:'Falta carregar o ficheiro esf-sw.js no GitHub.',av_ep:'O telemóvel não aceitou agora. Tenta outra vez daqui a pouco.',n_avja:'Acabou de seguir um teste. Espera uns segundos.',
+  av_sql:'Falta correr o ficheiro SQL novo no Supabase.',av_sup:'Desligados no Supabase',av_supx:'O Supabase não deixou ligar os avisos. Corre outra vez o ficheiro SQL e vê a última linha. O resto da app funciona na mesma.',
+  av_home:'No iPhone, os avisos só funcionam com a app no ecrã principal.',av_old:'Os avisos precisam do iOS 16.4 ou mais recente. Atualiza o iPhone nas Definições.',av_no:'Este navegador não mostra avisos. No telemóvel, usa o Chrome ou põe a app no ecrã principal.',
+  av_den:'Os avisos estão bloqueados',av_d1:'No iPhone, abre Definições, Notificações, ESF Horas e liga «Permitir notificações».',av_d2:'Carrega sem largar no ícone da app, abre as informações e liga as notificações. Se usas o Chrome: três pontos, Definições, Definições do site, Notificações.',av_d3:'No navegador, carrega no símbolo ao lado do endereço e permite as notificações.',av_again:'Já permiti',
   hey:'Olá, {0}',hey0:'Olá',wkn:'Semana {0}',more:'Mais',win:'Winter',tn:'Normais',tx:'Extra',tt:'Total',
   /* Winterdienst */
   wT:'Winterdienst',wd:'Só para a neve e o sal. Não conta para a folha de horas.',wnew:'Novo registo',wed:'Corrigir registo',wday:'Dia',wfr:'Das',wto:'Às',wloc:'Local (opcional)',wlocp:'Rua ou cliente',wdone:'O que foi feito',wc:'Neve limpa',ws:'Sal ou Split espalhado',wuse:'Sacos gastos',wx:'Split com sal',wz:'Só sal',wnote:'Nota (opcional)',wdur:'Duração: {0} h',wh:'Horas',wem:'Ainda não há registos neste período.',
@@ -705,6 +752,17 @@ pt:{
   srvn:['Tratamento de casas e terrenos','jardins e espaços verdes','limpeza de escritórios e edifícios','pequenas obras e reparações','técnica de edifícios','serviço de inverno']
 },
 de:{
+  mis:'Fehlt noch',mleft:'Noch {0} Std.',mfull:'Monat komplett',mall:'Alle im Monat ansehen',byg:'Vom Administrator geändert, {0}',
+  wxT:'Schnee und Glätte',wxl0:'Keine Gefahr durch Schnee oder Glätte',wxl1:'Geringes Risiko für Schnee oder Glätte',wxl2:'Mittleres Risiko für Schnee oder Glätte',wxl3:'Hohes Risiko für Schnee oder Glätte',wxl4:'Sehr hohes Risiko für Schnee oder Glätte',wxc0:'kein Risiko',wxc1:'geringes Risiko',wxc2:'mittleres Risiko',wxc3:'hohes Risiko',wxc4:'sehr hohes Risiko',
+  wxr0:'In den nächsten 36 Stunden.',wxrs:'Schnee, {0} cm',wxlt1:'weniger als 1',wxrz:'Gefrierender Regen',wxrg:'Glätte wahrscheinlich',wxrc:'Es liegt noch Schnee oder Eis',wxrc2:'Streugut und Schaufel bereithalten',wxro:'Amtliche Warnung: {0}',wxks:'Schnee',wxki:'Glätte',wxa1:'Kalte Morgenstunden: auf glatte Stellen achten.',
+  wxtd:'heute',wxtm:'morgen',wxn2:'jetzt bis {0}',wx2:'{0} bis {1}',wxsrc:'Vorhersage des Deutschen Wetterdienstes für 70599 Stuttgart, abgerufen {0}. Das Risiko ist eine Schätzung.',wxna:'Die amtlichen Warnungen waren nicht abrufbar: Sieh auch beim DWD nach.',wxlk:'DWD-Warnungen',wxno:'Die Vorhersage ist gerade nicht abrufbar.',
+  av:'Mitteilungen auf dem Handy',av_what:'Schnee, Glätte und fehlende Tage',av_on:'Mitteilungen auf diesem Handy aktiv',av_x:'Sie kommen auch bei geschlossener App.',av1:'Schnee und Glätte',av1x:'Bei hohem Risiko im Gebiet der Firma.',av2:'Fehlende Tage',av2x:'Am {0}. und am letzten Tag des Monats um 18 Uhr, nur wenn etwas fehlt.',av2y:'Am letzten Tag des Monats um 18 Uhr, nur wenn etwas fehlt.',
+  av_go:'Einschalten',av_later:'Jetzt nicht',av_t:'Test senden',av_off:'Ausschalten',av_med:'Auch bei mittlerem Risiko',av_medx:'Wenig Schnee oder glatte Wege',av_inv:'Schnee, Glätte und fehlende Tage, auch bei geschlossener App.',
+  av_ok:'Mitteilungen sind an. Eine ist gerade angekommen.',av_late:'Mitteilungen sind an. Die Testmeldung ist noch unterwegs.',av_fail:'Mitteilungen sind an, aber der Test kam nicht an ({0}).',av_sent:'Test gesendet',av_offd:'Mitteilungen auf diesem Handy aus',
+  av_skip:'Die Erlaubnis fehlt. Tippe nochmal auf „Einschalten“ und wähle „Erlauben“.',av_sw:'Die Datei esf-sw.js fehlt noch auf GitHub.',av_ep:'Das Handy hat gerade nicht angenommen. Versuche es gleich nochmal.',n_avja:'Ein Test ist gerade unterwegs. Warte ein paar Sekunden.',
+  av_sql:'Die neue SQL-Datei muss noch in Supabase ausgeführt werden.',av_sup:'In Supabase ausgeschaltet',av_supx:'Supabase hat die Mitteilungen nicht zugelassen. Führe die SQL-Datei nochmal aus und sieh dir die letzte Zeile an. Alles andere funktioniert weiter.',
+  av_home:'Auf dem iPhone gehen Mitteilungen nur, wenn die App auf dem Home-Bildschirm liegt.',av_old:'Mitteilungen brauchen iOS 16.4 oder neuer. Aktualisiere das iPhone in den Einstellungen.',av_no:'Dieser Browser zeigt keine Mitteilungen. Nutze auf dem Handy Chrome oder lege die App auf den Startbildschirm.',
+  av_den:'Mitteilungen sind blockiert',av_d1:'Öffne auf dem iPhone Einstellungen, Mitteilungen, ESF Horas und schalte „Mitteilungen erlauben“ ein.',av_d2:'Halte das App-Symbol gedrückt, öffne die App-Info und schalte die Benachrichtigungen ein. In Chrome: drei Punkte, Einstellungen, Website-Einstellungen, Benachrichtigungen.',av_d3:'Klicke im Browser auf das Symbol neben der Adresse und erlaube die Benachrichtigungen.',av_again:'Schon erlaubt',
   hey:'Hallo, {0}',hey0:'Hallo',wkn:'Woche {0}',more:'Mehr',win:'Winter',tn:'Normal',tx:'Überstd.',tt:'Gesamt',
   wT:'Winterdienst',wd:'Nur für Schnee und Salz. Zählt nicht zum Stundenzettel.',wnew:'Neuer Eintrag',wed:'Eintrag ändern',wday:'Tag',wfr:'Von',wto:'Bis',wloc:'Ort (optional)',wlocp:'Straße oder Kunde',wdone:'Was wurde gemacht?',wc:'Schnee geräumt',ws:'Salz oder Splitt gestreut',wuse:'Verbrauchte Säcke',wx:'Splitt mit Salz',wz:'Nur Salz',wnote:'Notiz (optional)',wdur:'Dauer: {0} Std.',wh:'Stunden',wem:'In diesem Zeitraum gibt es noch keine Einträge.',
   wn:n=>n===1?'1 Eintrag':n+' Einträge',wsea:'Winter {0}',wpm:'Monat',wps:'Ganzer Winter',wdelq:'Diesen Eintrag löschen?',wdelx:'{0}, von {1} bis {2}.',edit:'Ändern',wprev:'Vorherige Woche',wnext:'Nächste Woche',pprev:'Vorheriger Zeitraum',pnext:'Nächster Zeitraum',minus:'Ein Sack weniger',plus:'Ein Sack mehr',wpdf:'PDF',
@@ -802,14 +860,14 @@ async function sync(){
       if(!link()||link().t!==L.t)break;                            // saiu entretanto
       if(r.error==='sessao'){setLink(null);N.st='auth';clearTimeout(slow);relog();return false}
       if(r.error||typeof r.n!=='number'){N.why=r.error||'pedido';N.fail++;break}
-      const cur=read()||S;ch=ch.concat(absorb(cur,sent,r.itens));if(!keepS(cur)){N.why='cheio';N.fail++;break}
-      L.n=r.n;L.at=Date.now();L.m=r.gestor?1:0;setLink(L);N.at=L.at;
+      const cur=read()||S;ch=ch.concat(absorb(cur,sent,r.itens));if(cut20(cur))ch.push('s:cut');if(!keepS(cur)){N.why='cheio';N.fail++;break}
+      L.n=r.n;L.at=Date.now();L.m=r.gestor?1:0;L.av=typeof r.av==='string'?r.av:undefined;L.c=1;setLink(L);N.at=L.at;
       if(!r.mais&&!Object.keys(S.q).length){good=true;break}
     }
   }finally{clearTimeout(slow);N.run=0}
   if(good){N.fail=0;N.why=''}
   cloud(good?'ok':navigator.onLine===false||N.why==='net'?'off':N.why?'err':'wait');
-  if(ch.length)fromNet(ch);
+  if(ch.length)fromNet(ch);if(good)avSync();
   if(N.again)later(50);else if(!good)later([4e3,15e3,6e4,3e5][Math.min(N.fail,3)]);
   return good;
 }
@@ -818,13 +876,210 @@ function later(ms){clearTimeout(N.tm);if(LIGA&&S&&S.on&&link())N.tm=setTimeout(s
 function keepS(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){return false}S=o;return true}
 /* Chegaram coisas de outro telemóvel: mostra-as, sem tocar no que está a meio de ser escrito */
 function fromNet(ch){
-  if(!S.ok||DLG)return;const mine=V.tab==='d'&&dirty();if(V.tab==='w'&&WF)return;
+  if(!S.ok)return;if(DLG){V.re=1;return}const mine=V.tab==='d'&&dirty();if(V.tab==='w'&&WF)return;
   if(!mine)openDay(V.k);const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&(mine||V.tab!=='d'))return;render();
 }
 function cloud(st){N.st=st;const e=document.getElementById('cl');if(e){const n=cloudBtn();const w=document.createElement('div');w.innerHTML=n;e.replaceWith(w.firstChild)}const x=document.getElementById('clt');if(x)x.textContent=cloudText()}
 window.addEventListener('online',()=>{N.fail=0;later(200)});window.addEventListener('offline',()=>{if(N.st)cloud('off')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)later(150)});
 setInterval(()=>{if(!document.hidden&&!N.run&&LIGA&&S&&S.on&&link()&&Date.now()-N.at>12e4&&!N.fail)sync()},3e4);
+/* ===== Neve e gelo =====
+   Previsão e avisos do Deutscher Wetterdienst para a zona da firma, pela API aberta Bright Sky (sem chave). O risco é calculado aqui,
+   com a mesma conta que a base de dados faz para os avisos no telemóvel. Só viajam as coordenadas da firma, nunca nada da pessoa. */
+const WXU='https://api.brightsky.dev',WXQ='lat=48.71&lon=9.21&tz=Europe/Berlin',WXA='https://www.dwd.de/DE/wetter/warnungen/warnWetter_node.html',KW='esf.tempo',H1=36e5;
+let WX={t:0,at:0,hrs:[],al:[],x:''},WXR=0,WXT=0,WXF=0,WXE=null;
+const wxOn=()=>{const m=+TD.slice(5,7);return m>9||m<5};             // de outubro a abril, como o inverno das folhas
+const wn=v=>typeof v==='number'&&isFinite(v)?v:null,ws=v=>typeof v==='string'?v:null;
+function wxTs(s){if(typeof s!=='string')return null;const m=Date.parse(s.trim().replace(' ','T').replace(/([+-]\d\d)(\d\d)$/,'$1:$2'));return isFinite(m)?m:null}
+/* Sempre a hora da Alemanha, mesmo que o telemóvel esteja noutro fuso */
+const WXD=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),WXM=new Map();
+function wxP(ms){let r=WXM.get(ms);if(r)return r;const o={};for(const p of WXD.formatToParts(new Date(ms)))o[p.type]=p.value;r={k:o.year+'-'+o.month+'-'+o.day,h:+o.hour%24,mi:+o.minute};if(WXM.size>2000)WXM.clear();WXM.set(ms,r);return r}
+const wxHM=ms=>{const p=wxP(ms);return pad(p.h)+':'+pad(p.mi)};
+const wxDay=(ms,now)=>{const k=wxP(ms).k,n=wxP(now).k;return k===n?t('wxtd'):k===plus(n,1)?t('wxtm'):WDS[lg()][dow(k)]};
+function wxIv(a,b,now){const B=wxDay(b,now)+' '+wxHM(b);return a<=now?t('wxn2',B):wxP(a).k===wxP(b).k?wxDay(a,now)+' '+wxHM(a)+'–'+wxHM(b):t('wx2',wxDay(a,now)+' '+wxHM(a),B)}
+/* Leitura das respostas: o que vier vazio ou estranho é ignorado, nunca rebenta */
+function wxHrs(j){
+  const m={};for(const r of(j&&Array.isArray(j.weather)?j.weather.slice(0,400):[])){if(!obj(r))continue;const q=wxTs(r.timestamp);if(q!==null)m[q]={t:q,T:wn(r.temperature),p:wn(r.precipitation),c:ws(r.condition),i:ws(r.icon)}}
+  return Object.keys(m).map(k=>m[k]).sort((a,b)=>a.t-b.t);
+}
+function wxAls(j){
+  const o=[],seen={};
+  for(const r of(j&&Array.isArray(j.alerts)?j.alerts.slice(0,80):[])){
+    if(!obj(r)||(r.status&&r.status!=='actual')||r.response_type==='allclear')continue;
+    const on=wxTs(r.onset),s=on!==null?on:wxTs(r.effective);if(s===null)continue;
+    const ex=wxTs(r.expires),ev=ws(r.event_de)||ws(r.event_en)||ws(r.headline_de)||ws(r.headline_en)||'',k=/schnee|snow/i.test(ev)?'s':/glatteis|gl(ä|ae|a)tte|eisregen|black ice|freezing rain|glaze/i.test(ev)?'i':'';if(!k)continue;
+    const l=({minor:2,moderate:3,severe:4,extreme:4})[r.severity]||3,q=[k,s,ex,l].join('|');if(seen[q])continue;seen[q]=1;o.push({k,l,on:s,ex});
+  }
+  return o.sort((a,b)=>b.l-a.l||a.on-b.on);
+}
+/* Centímetros de neve por cada milímetro de água, e níveis de 0 a 4 (nenhum, baixo, médio, alto, muito alto) */
+const wxS=T=>T>1.5?0:T>.5?.5:T>-1?.7:T>-5?1:1.4,wx6=m=>m>=8?4:m>=3?3:m>=1?2:m>=.2?1:0,wx12=m=>m>=12?4:m>=5?3:m>=2?2:m>=.3?1:0,wx1=c=>c>=2?4:c>=1?3:c>=.4?2:c>=.1?1:0;
+function wxEval(hrs,al,now){
+  const hs=hrs,n=hs.length,z=()=>new Array(n).fill(0),cm=z(),zr=z(),wt=z(),wl=z(),mg=z(),gl=z(),cv=z();
+  for(let i=0;i<n;i++){
+    const r=hs[i],T=r.T,c=r.c,ic=r.i;let p=r.p,ty=c==='snow'||ic==='snow'?'s':c==='sleet'||ic==='sleet'?'x':c==='rain'||ic==='rain'||c==='thunderstorm'||ic==='thunderstorm'?'r':null;
+    if(p===null)p=ty?.3:0;if(!(p>=.1))continue;if(p>20)p=20;
+    if(!ty)ty=T===null?'r':T<=.5?'s':T<=2?'x':'r';
+    if(T!==null){if(ty==='s'&&T>3)ty='r';else if(ty==='s'&&T>1.5)ty='x';else if(ty==='x'&&T>3.5)ty='r'}
+    wt[i]=p;wl[i]=ty==='s'?0:p;if(ty==='s')cm[i]=p*wxS(T===null?-1:T);else if(ty==='x')cm[i]=.5*p*wxS(T===null?0:Math.min(T,.4));
+    if(T!==null&&ty!=='s'){if(T<=0)zr[i]=p;else if(T<=1.5){let mn=null;for(let j=i-1;j>=0&&hs[j].t>=r.t-12*H1;j--){const x=hs[j].T;if(x!==null&&(mn===null||x<mn))mn=x}if(mn!==null&&mn<=-.5)mg[i]=1}}
+  }
+  for(let i=0;i<n;i++){                                            // chão molhado que gela, e neve que ainda não derreteu
+    const T=hs[i].T;if(T===null)continue;let w6=0,s24=0;for(let j=i-1;j>=0&&hs[j].t>hs[i].t-6*H1;j--)w6+=wl[j];for(let j=i;j>=0&&hs[j].t>hs[i].t-24*H1;j--)s24+=cm[j];
+    if(mg[i]||(T<=.5&&w6>=.3))gl[i]=1;if(T<=.5)cv[i]=s24>=3?2:s24>=.5?1:0;
+  }
+  const iL=i=>zr[i]>=1?4:zr[i]>=.1?3:gl[i]?2:cv[i],end=x=>x.ex===null?x.on+24*H1:x.ex,t0=now-2*H1,tE=now+36*H1,up=(o,v)=>o?[Math.min(o[0],v-H1),Math.max(o[1],v)]:[v-H1,v];
+  let m6=0,m12=0,li=0,tot=0,cover=0,fut=0,cS=null,zS=null,gS=null;
+  for(let i=0;i<n;i++){
+    const q=hs[i].t;if(q>now&&hs[i].T!==null)fut++;if(q>now-H1&&q<=now+H1&&cv[i]>cover)cover=cv[i];if(q<=t0||q>tE)continue;
+    let s6=0,s12=0;for(let j=i;j>=0&&hs[j].t>t0&&hs[j].t>q-12*H1;j--){s12+=cm[j];if(hs[j].t>q-6*H1)s6+=cm[j]}
+    m6=Math.max(m6,s6);m12=Math.max(m12,s12);tot+=cm[i];li=Math.max(li,iL(i));
+    if(cm[i]>=.1)cS=up(cS,q);if(zr[i]>=.1)zS=up(zS,q);if(gl[i]&&q>now)gS=up(gS,q);
+  }
+  const of=al.filter(x=>x.on<=tE&&end(x)>=now),ls=Math.max(wx6(m6),wx12(m12)),lo=of.reduce((m,x)=>Math.max(m,x.l),0),ok=fut>=12,days=[];
+  for(let i=0;i<n;i++){                                            // hoje e os três dias seguintes
+    const r=hs[i],k=wxP(r.t-H1/2).k;if(k<wxP(now).k)continue;let d=days.length?days[days.length-1]:null;
+    if(!d||d.k!==k){if(days.length>3)break;days.push(d={k,a:r.t-H1,b:r.t,lo:null,hi:null,mm:0,cm:0,zr:0,L:0,n:0,c:{}})}
+    if(r.T!==null){d.lo=d.lo===null?r.T:Math.min(d.lo,r.T);d.hi=d.hi===null?r.T:Math.max(d.hi,r.T)}
+    d.mm+=wt[i];d.cm+=cm[i];d.zr+=zr[i];d.b=r.t;d.n++;d.L=Math.max(d.L,wx1(cm[i]),iL(i));const h=wxP(r.t).h;if(h>7&&h<19&&r.i){const q=/^clear|partly/.test(r.i)?'V':'cl';d.c[q]=(d.c[q]||0)+1}
+  }
+  for(const d of days){for(const x of al)if(x.on<d.b&&end(x)>=d.a)d.L=Math.max(d.L,x.l);d.ic=d.L>1||d.cm>=.3?'w':d.mm>=1?'ra':(d.c.V||0)>(d.c.cl||0)?'V':'cl'}
+  const rs=[];if(of.length)rs.push(['o',of[0].on,end(of[0]),of[0].k]);if(cS&&tot>=.1)rs.push(['s',cS[0],cS[1],tot]);if(zS)rs.push(['z',zS[0],zS[1]]);if(gS)rs.push(['g',gS[0],gS[1]]);if(cover&&!cS&&!zS)rs.push(['c']);
+  return{ok,lvl:Math.max(ls,li,lo),ls,li,lo,m6,m12,tot,cover,sn:cS,zr:zS,gl:gS,of,days:days.filter(d=>d.n>5),rs};
+}
+const wxCm=x=>x<.95?t('wxlt1'):'≈ '+(x<9.5?Math.round(x):Math.round(x/5)*5);
+/* Um motivo: ícone, título e quando */
+const wxWhy=(r,now)=>[r[0]==='o'?'warn':r[0]==='g'||r[0]==='z'?'ice':'w',r[0]==='s'?t('wxrs',wxCm(r[3])):r[0]==='o'?t('wxro',t('wxk'+r[3])):t('wxr'+r[0]),r[0]==='c'?t('wxrc2'):wxIv(r[1],r[2],now)];
+
+const wxNb=x=>esc(x).replace(/\d\d:\d\d–\d\d:\d\d/g,'<span class="nb">$&</span>');      // «02:00–09:00» nunca se parte em duas linhas
+
+/* ---------- buscar, guardar e mostrar */
+function wxLoad(){try{const c=JSON.parse(localStorage.getItem(KW)||'null');if(!obj(c)||!Array.isArray(c.hrs)||!Array.isArray(c.al))return;const f=v=>typeof v==='number'&&isFinite(v);
+  WX={t:f(c.t)?c.t:0,at:f(c.at)?c.at:0,x:ws(c.x)||'',hrs:c.hrs.filter(r=>obj(r)&&f(r.t)).map(r=>({t:r.t,T:wn(r.T),p:wn(r.p),c:ws(r.c),i:ws(r.i)})).sort((a,b)=>a.t-b.t).slice(0,400),al:c.al.filter(a=>obj(a)&&f(a.on)&&/^[si]$/.test(a.k)&&[2,3,4].indexOf(a.l)>=0).map(a=>({k:a.k,l:a.l,on:a.on,ex:f(a.ex)?a.ex:null})).slice(0,80)}}catch(e){}}
+const wxSave=()=>{try{localStorage.setItem(KW,JSON.stringify(WX))}catch(e){}};
+function wxGet(p){return new Promise((ok,no)=>{let ac=null;try{ac=new AbortController()}catch(e){}const tm=setTimeout(()=>{no(new Error('tempo'));if(ac)ac.abort()},12000);
+  fetch(WXU+p,ac?{signal:ac.signal}:undefined).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{clearTimeout(tm);ok(j)},e=>{clearTimeout(tm);no(e)})})}
+/* f = 1: pedido pela pessoa. Sozinha, a app vê a previsão de meia em meia hora, e de dez em dez minutos com a página Winter aberta */
+async function wxTick(f){
+  const now=Date.now();if(!wxOn()||WXR||!S.ok||gate()||document.hidden)return;
+  if(!f&&(now-WX.t<(V.tab==='w'?6e5:18e5)&&WX.t<=now||now-WXT<Math.min(18e5,6e4*Math.pow(2,WXF))))return;
+  WXR=1;WXT=now;if(V.tab==='w')wxShow();const n=wxP(now).k,w=p=>p.then(v=>[v],()=>null);
+  const r=await Promise.all([w(wxGet('/weather?'+WXQ+'&date='+plus(n,-1)+'&last_date='+plus(n,4))),w(wxGet('/alerts?'+WXQ))]);WXR=0;
+  const h=r[0]?wxHrs(r[0][0]):[];if(h.length){WX.hrs=h;WX.t=now;WXF=0}else WXF=Math.min(WXF+1,5);
+  if(r[1]&&r[1][0]&&Array.isArray(r[1][0].alerts)){WX.al=wxAls(r[1][0]);WX.at=now}
+  WXE=null;if(h.length||r[1])wxSave();wxShow();
+}
+/* O resultado que vale agora, ou null se não houver previsão das últimas 12 horas */
+function wxEv(){
+  const now=Date.now();if(!wxOn()||!WX.t||now-WX.t>12*H1||WX.t>now+H1)return null;const k=[WX.t,WX.at,Math.floor(now/6e4)].join('|');if(WXE&&WXE.k===k)return WXE.r;
+  const r=wxEval(WX.hrs,now-WX.at<12*H1?WX.al:[],now);WXE={k,r};return r;
+}
+/* Mostra o que mudou sem redesenhar a página: o cartão no Winter e o aviso no primeiro ecrã */
+function wxShow(){
+  if(!S.ok||gate()||V.load)return;const e=document.getElementById('neve');if(e&&V.tab==='w'&&!WF){const w=document.createElement('div');w.innerHTML=wxCard();if(w.firstChild)e.replaceWith(w.firstChild);return}
+  const b=document.getElementById('bns'),a=document.activeElement;if(b&&!DLG&&!dirty()&&!(a&&(a.tagName==='INPUT'||b.contains(a))))b.innerHTML=banner();
+}
+const wxGone=l=>{const q=WX.x.split('|');return q[0]===TD&&+q[1]>=l};
+/* Cabe numa linha: tocar abre a página Winter; o x fecha até ao dia seguinte ou até o risco subir */
+function wxBan(){
+  const e=wxEv();if(!e||e.lvl<2||wxGone(e.lvl))return'';const w=e.rs.length?wxWhy(e.rs[0],Date.now()):['w','',''];
+  return`<div class="bn wxb L${e.lvl}"><button type="button" class="bt" id="wxv" data-a="wxgo">${tl('w','wl')}<span><b>${t('wxl'+e.lvl)}</b><small>${wxNb(w[1]+(w[2]?', '+w[2]:''))}</small></span></button><button type="button" class="no" id="wxx" data-a="wxno" aria-label="${esc(t('close'))}">${ic('x')}</button></div>`;
+}
+function wxCard(){
+  if(!wxOn())return'';const e=wxEv(),now=Date.now(),na=now-WX.at>6*H1,src=`<small class="wxs">${t('wxsrc',when(WX.t))}${na?' '+t('wxna'):''}</small>`,dwd=`<a class="tx" href="${WXA}" target="_blank" rel="noopener noreferrer">${ic('web')}${t('wxlk')}</a>`;
+  if(!e||!e.ok&&!e.lvl)return`<section class="card" id="neve"><h2>${t('wxT')}</h2>${WXR?`<p class="wt sm"><i class="sp"></i>${t('wait')}</p>`:`<p class="inf">${t('wxno')}</p><div class="bb"><button type="button" class="sb" id="wxre" data-a="wxre">${t('retry')}</button></div>`}</section>`;
+  const T=x=>x===null?'–':Math.round(x)+'°';
+  return`<section class="card wx L${e.lvl}" id="neve"><div class="wxh">${tl(e.lvl?'w':'ok','wl')}<div><h2>${t('wxl'+e.lvl)}</h2>${e.lvl?'':`<p>${t('wxr0')}</p>`}</div></div>${e.rs.slice(0,3).map(r=>{const w=wxWhy(r,now);return`<div class="wxr">${ic(w[0])}<span><b>${esc(w[1])}</b><small>${wxNb(w[2])}</small></span></div>`}).join('')}${e.lvl&&!e.rs.length?`<p class="inf">${t('wxa1')}</p>`:''}
+${e.days.length?`<div class="wxd">${e.days.map(d=>`<div class="L${d.L}" role="img" aria-label="${esc(wxDay(d.a+H1/2,now)+': '+t('wxc'+d.L)+', '+T(d.lo)+' / '+T(d.hi)+(d.cm>=.3?', '+t('wxrs',wxCm(d.cm)):''))}"><b>${wxDay(d.a+H1/2,now)}</b>${ic(d.ic)}<span>${d.lo===null?'–':Math.round(d.lo)+'/'+T(d.hi)}</span>${d.cm>=.3?`<em>${d.cm<.95?'&lt;1':wxCm(d.cm).slice(2)} cm</em>`:''}</div>`).join('')}</div>`:''}${src}${e.lvl||na?dwd:''}</section>`;
+}
+/* ===== Avisos no telemóvel, mesmo com a app fechada =====
+   Ao ligar, o telemóvel pergunta se aceita; a base de dados passa a mandar-lhe as mensagens (neve, gelo e dias por registar) pelo serviço da Apple, da Google, da Mozilla ou da Microsoft.
+   esf.av = '1': ligados neste telemóvel ('1m': também com risco médio); '0': convite fechado ou desligados. A escolha é de cada telemóvel. */
+const KA='esf.av';let AV={bs:0,k:'',r:''};
+const avGet=()=>{try{return localStorage.getItem(KA)||''}catch(e){return''}},avSet=v=>{try{localStorage.setItem(KA,v)}catch(e){}},avOn=m=>avSet(m?'1m':'1');
+/* Chave pública dos avisos: '' = desligados no Supabase, null = a base de dados ainda é a de uma versão anterior, undefined = ainda não se sabe */
+const avKey=()=>{const L=signed()?link():null;return L&&L.c?L.av===undefined?null:L.av:undefined};
+/* on ligados, off por ligar, deny bloqueados, home iPhone sem o ícone, old iPhone antigo, no navegador sem avisos */
+function avSt(){
+  try{if('serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window){const p=Notification.permission;return p==='denied'?'deny':p==='granted'&&avGet()[0]==='1'?'on':'off'}}catch(e){}
+  return IOS?(APP()?'old':'home'):'no';
+}
+const nap=ms=>new Promise(z=>setTimeout(z,ms)),cap=(p,ms)=>Promise.race([p,new Promise((z,no)=>setTimeout(()=>no(new Error('tempo')),ms))]);
+const avB=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
+const avE=b=>{let s='';new Uint8Array(b).forEach(x=>{s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+/* O esf-sw.js desta versão responde «3»; o anterior não responde, porque ainda não sabe mostrar avisos */
+const avV=r=>new Promise(z=>{const w=r&&r.active;if(!w){z(0);return}const c=new MessageChannel(),k=setTimeout(()=>z(0),1200);c.port1.onmessage=e=>{clearTimeout(k);z(+e.data||0)};try{w.postMessage('esf-v',[c.port2])}catch(e){clearTimeout(k);z(0)}});
+const swReg=()=>navigator.serviceWorker.register('esf-sw.js',{scope:location.pathname,updateViaCache:'none'});
+async function avReg(){try{const r=await cap(swReg(),9000);for(let i=0;i<7;i++){if(await avV(r)>=3)return r;if(i===1)r.update().catch(()=>{});await nap(400)}}catch(e){}throw new Error('sw')}
+/* O endereço deste telemóvel no serviço de avisos. Se foi feito com outra chave, faz-se de novo */
+async function avSub(r,vk){
+  const o={userVisibleOnly:true,applicationServerKey:avB(vk)};let s=await r.pushManager.getSubscription();const k=s&&s.options&&s.options.applicationServerKey;
+  if(s&&k&&avE(k)!==vk){await s.unsubscribe().catch(()=>{});s=null}if(s)return s;
+  try{return await r.pushManager.subscribe(o)}catch(e){if(!e||e.name!=='InvalidStateError')throw e;s=await r.pushManager.getSubscription();if(s)await s.unsubscribe();return r.pushManager.subscribe(o)}
+}
+const avCall=(a,d)=>{const L=link();return L?call('esf_aviso',{p_tok:L.t,p_act:a,p_d:d}):Promise.resolve({error:'sessao'})};
+const avPut=(s,w)=>{const k=(s.toJSON&&s.toJSON().keys)||{};return avCall('ligar',{ep:s.endpoint,k:k.p256dh||avE(s.getKey('p256dh')),a:k.auth||avE(s.getKey('auth')),l:lg(),u:location.origin+location.pathname,d:IOS?'iPhone':/Android/.test(UA)?'Android':'PC',m:avGet()==='1m',w:!!w})};
+/* Espera pela resposta ao aviso de teste: ok, fora (o endereço já não existe), tarde (ainda sem resposta) ou o erro */
+async function avAsk(ep,tk){
+  for(let i=0;i<9;i++){await nap(i<4?600:1200);const r=await avCall('ver',{ep,t:tk});if(r.error)continue;if(r.s==='o')return'ok';if(r.s==='fora'||/^HTTP 4(04|10)$/.test(r.er||''))return'fora';if(r.s==='x')return r.er||'?'}
+  return'tarde';
+}
+/* Inscreve este telemóvel e manda-lhe já um aviso. Se o endereço deixou de existir, pede outro e tenta mais uma vez */
+async function avLink(){
+  if(navigator.onLine===false)throw new Error('n:net');const r=await avReg();
+  for(let i=0;i<2;i++){
+    const s=await avSub(r,avKey()),a=await avPut(s,true);if(a.error)throw new Error('n:'+a.error);
+    if(!a.novo){avOn(a.med);AV.k='';const x=await avAsk(s.endpoint,a.t);if(x!=='fora')return x}
+    await s.unsubscribe().catch(()=>{});
+  }
+  avSet('');throw new Error('410');
+}
+const avErr=e=>{const m=String(e&&e.message||e);return m==='skip'?t('av_skip'):m==='sw'?t('av_sw'):m.slice(0,2)==='n:'?t('n_'+m.slice(2))||t('n_pedido'):t('av_ep')};
+/* «Ligar avisos»: a pergunta do telemóvel tem de sair logo neste toque. Devolve true ou o texto do erro */
+async function avGo(){
+  let q=null;try{q=Notification.requestPermission()}catch(e){}
+  try{
+    if(q&&q.then)await q;if(Notification.permission==='denied'){AV.r='deny';return true}if(Notification.permission!=='granted')throw new Error('skip');
+    const x=await avLink();AV.r=x==='ok'?t('av_ok'):x==='tarde'?t('av_late'):t('av_fail',x);return true;
+  }catch(e){return avErr(e)}
+}
+async function avTest(){
+  try{const s=await avSub(await avReg(),avKey()),a=await avCall('testar',{ep:s.endpoint,l:lg()});if(a.error)throw new Error('n:'+a.error);const x=a.s==='fora'?'fora':await avAsk(s.endpoint,a.t);
+    const y=x==='fora'?await avLink():x;AV.r=y==='ok'?t('av_sent'):y==='tarde'?t('av_late'):t('av_fail',y);return true}
+  catch(e){return avErr(e)}
+}
+/* Desligar vale mesmo sem internet: o endereço deixa de existir e a base de dados percebe ao tentar */
+async function avOff(){
+  avSet('0');AV.k='';try{const r=await cap(navigator.serviceWorker.getRegistration(location.pathname),4000),s=r&&await cap(r.pushManager.getSubscription(),4000);if(s){await cap(avCall('desligar',{ep:s.endpoint}),6000).catch(()=>{});await s.unsubscribe().catch(()=>{})}}catch(e){}
+  AV.r=t('av_offd');return true;
+}
+async function avMed(m){try{const r=await cap(navigator.serviceWorker.getRegistration(location.pathname),4000),s=await cap(r.pushManager.getSubscription(),4000),a=await avCall('medio',{ep:s.endpoint,m:!!m});if(a.error||a.s)return false;avOn(a.med);return true}catch(e){return false}}
+/* Ao abrir: confirma, sem incomodar, que este telemóvel continua na lista (a senha, a língua ou o endereço podem ter mudado) */
+async function avSync(){
+  const vk=avKey();if(!vk||AV.bs||avSt()!=='on')return;const k=[link().t,lg(),vk].join('|');if(AV.k===k)return;AV.k=k;AV.bs=1;
+  try{const r=await cap(navigator.serviceWorker.ready,9000);for(let i=0;i<2;i++){const s=await avSub(r,vk),a=await avPut(s,false);if(a.error){if(/^(net|net2|db)$/.test(a.error))AV.k='';break}if(!a.novo){avOn(a.med);break}await s.unsubscribe().catch(()=>{})}}catch(e){AV.k=''}
+  AV.bs=0;
+}
+/* A linha em «Mais»: só aparece a quem pode fazer alguma coisa com ela */
+function avRow(){
+  const k=avKey();if(k===undefined||!k&&!boss()&&link().m)return'';
+  return li('m_av','bell',k&&avSt()==='on'?'tV':'tF',t('av'),t(k===null?'av_sql':!k?'av_sup':avSt()==='on'?'av_on':avSt()==='deny'?'av_den':'av_what'),'sheet','av');
+}
+const avInv=()=>{const k=avKey();return k&&avGet()===''&&avSt()==='off'&&(IOS||/Android/.test(UA))&&!none(S)};
+async function avSheet(){
+  const k=avKey(),s=avSt(),row=(i,c,a,b)=>`<div class="li">${tl(i,c)}<span><b>${a}</b><small>${b}</small></span></div>`;AV.r='';
+  const what=`<div class="ls">${row('w','tW',t('av1'),t('av1x'))}${row('m','tV',t('av2'),S.cut?t('av2x',S.cut):t('av2y'))}</div>`;
+  if(!k){await ask({h:t('av'),x:t(k===null?'av_sql':'av_supx'),b:[['',t('ok'),'go']]});return}
+  if(s==='home'){await ask({h:t('av'),x:t('av_home'),html:install(),b:[['',t('ok'),'go']]});return}
+  if(s==='old'||s==='no'){await ask({h:t('av'),x:t(s==='old'?'av_old':'av_no'),b:[['',t('ok'),'go']]});return}
+  if(s==='deny'){const a=await ask({h:t('av_den'),html:`<p>${t(IOS?'av_d1':/Android/.test(UA)?'av_d2':'av_d3')}</p>`,b:[['r',t('av_again'),'go'],['',t('close')]]});if(a)avSheet();return}
+  let a;
+  if(s==='on')a=await ask({h:t('av_on'),x:t('av_x'),html:what+`<button type="button" class="sw" role="switch" id="avm" aria-checked="${avGet()==='1m'}"><span>${t('av_med')}<small>${t('av_medx')}</small></span><i></i></button>`,b:[['t',t('av_t'),'pl'],['x',t('av_off'),'red'],['',t('close')]],
+    on:(w,er)=>{const b=w.querySelector('#avm');b.addEventListener('click',async()=>{if(b.disabled)return;const v=b.getAttribute('aria-checked')!=='true';b.disabled=true;b.setAttribute('aria-checked',v);er('');if(!await avMed(v)){b.setAttribute('aria-checked',!v);er(t(navigator.onLine===false?'n_net':'n_db'))}b.disabled=false})},ok:v=>v==='t'?avTest():avOff()});
+  else a=await ask({h:t('av'),x:t('av_x'),html:what,b:[['a',t('av_go'),'go'],['',t('av_later')]],ok:()=>avGo()});
+  if(!a){if(s==='off'&&!avGet()){avSet('0');render()}return}
+  render();if(AV.r==='deny')avSheet();else if(AV.r)toast(AV.r);
+}
 /* ===== Ícones próprios, traço simples em 24 x 24 ===== */
 const ICO={
   W:'M19.6 3.4l-6.9 6.9M9.6 8.6l5.8 5.8M9.6 8.6C7.7 11.4 5.5 13 3 13.5L10.5 21c.5-2.5 2.1-4.7 4.9-6.6M6.3 15.3l1.9-1.5M8.8 17.7l1.5-1.9',
@@ -855,13 +1110,16 @@ const ICO={
   eye:'M2.5 12S6 5.7 12 5.7 21.5 12 21.5 12 18 18.3 12 18.3 2.5 12 2.5 12zM12 9.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z',
   out:'M14 4H5v16h9M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5',
   bag:'M8.3 8.2C5.6 10.7 4 13.7 4 16.7c0 2.3 1.6 3.8 4 3.8h8c2.4 0 4-1.5 4-3.8 0-3-1.6-6-4.3-8.5M8.3 8.2h7.4M9 4h6l-1.3 4.2h-3.4z',
+  bell:'M6.2 16.8V11a5.8 5.8 0 0 1 11.6 0v5.8l1.7 1.7h-15zM10 21a2.2 2.2 0 0 0 4 0',
+  cl:'M7.3 18.8a4.3 4.3 0 0 1-.6-8.56 5.7 5.7 0 0 1 11 1.2 3.7 3.7 0 0 1-.5 7.36z',ra:'M7.3 15.6a4.3 4.3 0 0 1-.6-8.56 5.7 5.7 0 0 1 11 1.2 3.7 3.7 0 0 1-.5 7.36zM9 18.4l-1 2.3M12.6 18.4l-1 2.3M16.2 18.4l-1 2.3',
+  ice:'M12 3.2c3.3 4 5 6.8 5 9.3a5 5 0 0 1-10 0c0-2.5 1.7-5.3 5-9.3zM4 21h16M9.8 12.9a2.3 2.3 0 0 0 1.7 2.1',
   x:'M6 6l12 12M18 6L6 18',min:'M5 12h14',firm:'M4.5 20.5V5.5l8-2v17M12.5 9h7v11.5M3 20.5h18M8 9h1M8 12.5h1M8 16h1M16 13h.5M16 16.5h.5'
 };
 const ic=n=>'<svg class="i i-'+n+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+ICO[n]+'"/></svg>';
 const tl=(n,c)=>'<i class="tl '+(c||'tW')+'">'+ic(n)+'</i>';
 
 /* ===== Estado ===== */
-const KEY='esf.horas',VER='2.1',$=s=>document.querySelector(s);
+const KEY='esf.horas',VER='3.0',$=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S=null,V=null,F=null,G=null,WF=null,TD=today(),BIP=null,BAD=0,KEPT=0,BLOCK=0,DLG=null,HD=0,HT=0,BUSY=0,TT=0;
 const L0=/^de/i.test(navigator.language||'')?'de':'pt',lg=()=>(S&&S.lang)||L0;
@@ -877,7 +1135,7 @@ function read(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){BLOCK=1;return null}
   if(!raw)return null;
   let o=null;try{o=JSON.parse(raw)}catch(e){}
-  if(sound(o))return upgrade(o);
+  if(sound(o)){const v=o.v;upgrade(o);if(v!==o.v)try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return o}      // dados de uma versão anterior: ficam logo gravados na forma nova
   if(!KEPT){KEPT=1;try{localStorage.setItem(KEY+'.ilegivel.'+Date.now(),raw)}catch(e){}}   // nunca se deita fora o que não se conseguiu ler
   const c=obj(o)?clean(Object.assign({v:1},o,{app:'esf-horas'})):null;                      // salva-se tudo o que estiver bom
   if(c&&!none(c)){c.ok=1;if(signed()){join(c);again0()}return c}
@@ -909,8 +1167,8 @@ function show(el){if(el){el.focus({preventScroll:true});el.scrollIntoView({block
 function saveDay(){
   const e=problem();if(e){F.err=e;upd();show(document.getElementById(e.f+e.i));return false}
   const o=ranged()&&F.to!==F.k?plan(S,F.k,F.to,F.t):null;
-  const r=rec(F.t,hasP()?F.p:[],F.n),k=F.k;
-  if(!commit(s=>{s.days[k]=r;if(o){for(const q of o.set)if(q!==k)s.days[q]=rec(F.t,[],F.n);for(const q of o.hol)s.days[q]=rec('F',[],'')}}))return false;
+  const by=r=>{if(boss())r.w=2;return r},r=by(rec(F.t,hasP()?F.p:[],F.n)),k=F.k;      // w: a última alteração foi do gestor
+  if(!commit(s=>{s.days[k]=r;if(o){for(const q of o.set)if(q!==k)s.days[q]=by(rec(F.t,[],F.n));for(const q of o.hol)s.days[q]=by(rec('F',[],''))}}))return false;
   openDay(k);render();if(o&&o.skip.length)toast(t('saved')+'. '+t('rS',o.skip.length)+'.');else say(t('saved'));keep();return true;
 }
 async function delDay(){
@@ -947,10 +1205,15 @@ function weekCell(q,i){
   return`<button type="button" id="wd${i}" class="wd${on?' on':''}${c.t?' has':''}${q===TD?' td':''}" data-a="day" data-v="${q}"${on?' aria-current="date"':''} aria-label="${esc(WDL[lg()][i]+', '+dl(q)+', '+state(q,c))}"><span>${WDS[lg()][i]}</span><b>${+q.slice(8)}</b><i>${mark}</i></button>`;
 }
 const first1=()=>(S.name||'').trim().split(/\s+/)[0],who=()=>first1()||t('pers');
+/* Dias por registar, logo no primeiro ecrã: os últimos cinco; os outros veem-se no mês */
+function missBar(){
+  const L=missing(S,TD),q=L.slice(-5),o=L.length-q.length;if(!q.length)return'';
+  return`<div class="fa" role="group" aria-label="${esc(t('miss',L.length))}"><b>${t('mis')}</b><div>${o?`<button type="button" id="fmo" data-a="gomiss" data-v="${L[0]}" aria-label="${esc(t('mall'))}">+${o}</button>`:''}${q.map((k,i)=>`<button type="button" id="fm${i}" data-a="day" data-v="${k}"${k===V.k?' class="on" aria-current="date"':''} aria-label="${esc(dws(k))}">${WDS[lg()][dow(k)]} ${k.slice(0,7)===TD.slice(0,7)?+k.slice(8):dm(k)}</button>`).join('')}</div></div>`;
+}
 function hero(){
   const w=week(S,V.k);let c='';for(let i=0;i<7;i++)c+=weekCell(plus(w.a,i),i);const n=first1(),p=w.x?Math.min(100,Math.round(w.h/w.x*100)):w.h?100:0;
   return`<section class="hero"><div class="gh"><div><h1>${boss()?n?t('hof',esc(n)):t('gest'):`${n?t('hey',esc(n)):t('hey0')} <span aria-hidden="true">👋</span>`}</h1><p>${dws(TD)}</p></div><span>${arr('bp','week',-1,t('wprev'))}${arr('bn','week',1,t('wnext'))}</span></div><div class="wk">${c}</div>
-<div class="pr"><span>${t('wkn',weekNo(V.k))}</span><b>${hm(w.h)} / ${hm(w.x)} ${t('h')}</b></div><div class="bar"><i style="width:${p}%"></i></div></section>`;
+<div class="pr"><span>${t('wkn',weekNo(V.k))}</span><b>${hm(w.h)} / ${hm(w.x)} ${t('h')}</b></div><div class="bar"><i style="width:${p}%"></i></div>${missBar()}</section>`;
 }
 const PZ=[0,15,30,45,60];
 function periodBox(p,i){
@@ -977,7 +1240,7 @@ function vDay(){
   if(hasP())b+=F.p.map(periodBox).join('');
   if(F.nn)b+=`<div class="nt"><label class="bx sm"><span>${t('note')}</span><input type="text" id="nt" data-i="n" maxlength="120" autocomplete="off" placeholder="${esc(t('noteph'))}" value="${esc(F.n)}"></label><div class="cp">${NCH.map((x,i)=>`<button type="button" id="nc${i}" data-a="nc" data-v="${x}" aria-pressed="${F.n.indexOf(x)>=0}">${x}</button>`).join('')}</div><small>${t('noteh')}</small></div>`;
   b+=`<div class="ops">${hasP()&&F.p.length<4?`<button type="button" class="tx" id="ap" data-a="addp">${ic('add')}${t('addp')}</button>`:''}${F.nn?'':`<button type="button" class="tx" id="an" data-a="note">${ic('pen')}${t('note')}</button>`}${F.rec?`<button type="button" class="tx red" id="dd" data-a="del">${ic('del')}${t('del')}</button>`:''}</div>`;
-  return page(banner()+hero()+`<section class="card"><div class="tt"><h2>${dws(k)}</h2>${k===TD?`<em>${t('now')}</em>`:`<button type="button" class="tx" id="nw" data-a="now">${t('nowb')}</button>`}</div>${h?`<p class="hl">${ic('F')}<span>${esc(t('hol',h[de()?1:0]))}</span></p>`:''}<form id="fd" novalidate autocomplete="off">${b}</form></section>`+credit(),
+  return page(`<div id="bns">${banner()}</div>`+hero()+`<section class="card"><div class="tt"><h2>${dws(k)}</h2>${k===TD?`<em>${t('now')}</em>`:`<button type="button" class="tx" id="nw" data-a="now">${t('nowb')}</button>`}</div>${h?`<p class="hl">${ic('F')}<span>${esc(t('hol',h[de()?1:0]))}</span></p>`:''}${F.rec&&r&&r.w===2?`<p class="by">${ic('own')}<span>${t('byg',when(r.u))}</span></p>`:''}<form id="fd" novalidate autocomplete="off">${b}</form></section>`+credit(),
     `<p class="err" id="er" role="alert" hidden></p><div class="res" id="res" aria-live="polite"></div><button type="submit" form="fd" class="go" id="sv"></button>`);
 }
 /* Telemóveis com relógio de 12 horas escrevem «AM» e «PM»: se não couber, a letra encolhe só nesse campo. */
@@ -995,7 +1258,7 @@ function upd(){
     if(ranged()){const o=plan(S,k,F.to,F.t);n=o.set.length+o.same.length;if(q){const z=[t('r'+F.t,n)];if(o.hol.length)z.push(t('rH',o.hol.length));if(o.skip.length)z.push(t('rS',o.skip.length));q.textContent=F.to>k?z.join(', ')+'.':t('until1')+'.'}}
     big=n>1?t('dn',n):t(F.t);sm=P&&!bad&&c.ex?t('ext',hm(c.ex)):'';
   }
-  const d=dirty(),st=F.rec?(d?'st2':''):F.t==='W'&&k>TD?'today0':'st0';
+  const d=dirty(),st=F.rec?(d?'st2':''):F.t==='W'&&k>TD?'today0':F.work||d?'st0':'st3';
   R.innerHTML=`<b>${big}</b>${sm?` <em class="${cls}">${esc(sm)}</em>`:''}${st?`<small class="${d||st==='st0'?'am':''}">${t(st)}</small>`:''}`;
   const done=F.rec&&!d;B.innerHTML=done?ic('ok')+t('saved'):t('save');B.classList.toggle('done',done);
   if(F.err)F.err=problem();
@@ -1011,8 +1274,10 @@ function banner(){
   if(BAD)return bn('warn',t('e_bad'),'','',1);
   if(LIGA&&!signed()&&S.skip)return bn('cno',t('c_none'),t(S.on?'c_offl':'nopw'),b1('mk','mkpw',t(S.on?'enter':'mkpw')));
   if(signed()&&N.at&&Date.now()-N.at>3*864e5&&Object.keys(S.q).length)return bn('cno',t('c_long'),t('c_dbx'),b1('ct','cloud',t('how')),1);
+  if(V.tab==='d'){const w=wxBan();if(w)return w}
   if(V.tab==='d'&&IOS&&!APP()&&!none(S)&&Date.now()>S.iz)return bn('inst',t('inst'),t(signed()?'insth':'ios7'),b1('bh','inst',t('how'))+b2('bz','ilater'));
   if(V.tab==='d'&&!APP()&&!S.ih&&BIP)return bn('inst',t('inst'),t('insth'),b1('bi','instnow',t('insb'))+b2('bx','noinst'));
+  if(V.tab==='d'&&avInv())return bn('bell',t('av'),t('av_inv'),b1('avi','avgo',t('av_go'))+`<button type="button" class="tx" id="avn" data-a="avno">${t('av_later')}</button>`);
   if(V.tab==='m'&&!signed()){
     const n=Object.keys(S.days).length,z=Date.now(),old=S.bk?z-S.bk>31*864e5:plus(firstDay(S),14)<=TD;
     if(n>=5&&old&&z>S.bz)return bn('bk',t('bkm'),t(S.bk?'bkm1':'bkm0'),b1('bb','backup',t('bks'))+b2('bl','snooze'));
@@ -1035,7 +1300,7 @@ function vMonth(){
   l+=row('V',t('V'),e===undefined?`<button type="button" class="lk" id="gv" data-a="govac" data-v="${y}">${t('vn',y)}</button>`:t('vl',num(Math.round((e-u)*10)/10),num(e))+' ('+y+')',t('dn',s.V),'tV');
   if(s.K)l+=row('K',t('K'),'',t('dn',s.K),'tK');if(s.F)l+=row('F',t('F'),'',t('dn',s.F),'tF');if(s.Z)l+=row('Z',t('Z'),'',t('dn',s.Z),'tZ');
   const mi=s.miss.length?`<section class="card mi"><h2>${t('miss',s.miss.length)}</h2><div class="cp">${s.miss.map(k=>`<button type="button" id="ms${+k.slice(8)}" data-a="open" data-v="${k}" aria-label="${esc(dl(k))}">${+k.slice(8)}</button>`).join('')}</div></section>`:'';
-  return page(banner()+`<section class="hero mo"><div class="hn">${arr('bp','mon',-1,t('mprev'))}<h1><button type="button" id="by" data-a="year" aria-label="${esc(mon(y,m)+'. '+t('year'))}">${mon(y,m)}${ic('dn')}</button></h1>${arr('bn','mon',1,t('mnext'))}</div><div class="sts">${stat(t('tn'),hm(s.rg))}${stat(t('tx'),hm(s.ex))}${stat(t('tt'),hm(s.rg+s.ex),'on')}</div></section>
+  return page(banner()+`<section class="hero mo"><div class="hn">${arr('bp','mon',-1,t('mprev'))}<h1><button type="button" id="by" data-a="year" aria-label="${esc(mon(y,m)+'. '+t('year'))}">${mon(y,m)}${ic('dn')}</button></h1>${arr('bn','mon',1,t('mnext'))}</div><div class="sts">${stat(t('tn'),hm(s.rg))}${stat(t('tx'),hm(s.ex))}${stat(t('tt'),hm(s.rg+s.ex),'on')}</div>${s.x&&mk(y,m,dim(y,m))>=st?`<div class="pr"><span>${s.rg<s.x?t('mleft',hm(s.x-s.rg)):t('mfull')}</span><b>${hm(s.rg)} / ${hm(s.x)} ${t('h')}</b></div><div class="bar"><i style="width:${Math.min(100,Math.round(s.rg/s.x*100))}%"></i></div>`:''}</section>
 <section class="card"><div class="gr">${g}</div></section>${mi}<section class="card ls">${l}</section>`+credit(),
     `<button type="button" class="go" id="pd" data-a="pdf">${ic('pdf')}${t('pdf')}</button>${canShare()?`<button type="button" class="go two" id="sh" data-a="share">${ic('sh')}${t('share')}</button>`:''}`);
 }
@@ -1076,7 +1341,7 @@ function vWin(){
   if(WF)return winForm();
   const p=V.wp,sp=winSpan(p),W=winter(S,sp[0],sp[1]),D=[];for(const w of W.L)if(D.indexOf(w.d)<0)D.push(w.d);D.reverse();
   const it=w=>`<div class="en"><div class="eh"><b>${w.a}–${w.b}</b><span>${hm(winLen(w))} ${t('h')}</span><button type="button" class="tx" id="e_${w.i}" data-a="wedit" data-v="${w.i}">${ic('pen')}${t('edit')}</button></div>${w.l?`<p>${esc(w.l)}</p>`:''}${w.c||w.s?`<p class="mu">${[w.c?t('wc'):'',w.s?t('ws'):''].filter(Boolean).join(', ')}</p>`:''}${w.x||w.z?`<p class="mu">${[w.x?t('wx')+': <b>'+num(w.x)+'</b>':'',w.z?t('wz')+': <b>'+num(w.z)+'</b>':''].filter(Boolean).join(', ')}</p>`:''}${w.n?`<p class="mu">${esc(w.n)}</p>`:''}</div>`;
-  return page(`<section class="hero wi"><h1>${ic('w')}${t('wT')}</h1><p>${t('wd')}</p><div class="hn">${arr('bp','wper',-1,t('pprev'))}<strong>${p.k==='s'?t('wsea',p.y+'/'+pad((p.y+1)%100)):mon(p.y,p.m)}</strong>${arr('bn','wper',1,t('pnext'))}</div><div class="seg" role="group"><button type="button" id="wk_m" data-a="wkind" data-v="m" aria-pressed="${p.k==='m'}">${t('wpm')}</button><button type="button" id="wk_s" data-a="wkind" data-v="s" aria-pressed="${p.k==='s'}">${t('wps')}</button></div><div class="sts">${stat(t('wh'),hm(W.h),'on')}${stat(t('wx'),num(W.x))}${stat(t('wz'),num(W.z))}</div></section>
+  return page(`<section class="hero wi"><h1>${ic('w')}${t('wT')}</h1><p>${t('wd')}</p><div class="hn">${arr('bp','wper',-1,t('pprev'))}<strong>${p.k==='s'?t('wsea',p.y+'/'+pad((p.y+1)%100)):mon(p.y,p.m)}</strong>${arr('bn','wper',1,t('pnext'))}</div><div class="seg" role="group"><button type="button" id="wk_m" data-a="wkind" data-v="m" aria-pressed="${p.k==='m'}">${t('wpm')}</button><button type="button" id="wk_s" data-a="wkind" data-v="s" aria-pressed="${p.k==='s'}">${t('wps')}</button></div><div class="sts">${stat(t('wh'),hm(W.h),'on')}${stat(t('wx'),num(W.x))}${stat(t('wz'),num(W.z))}</div></section>${wxCard()}
 <section class="card">${W.L.length?`<div class="tt"><h2>${t('wn',W.L.length)}</h2></div><div class="dv"><button type="button" class="sb" id="wpd" data-a="wpdf">${ic('pdf')}${t('wpdf')}</button>${canShare()?`<button type="button" class="sb" id="wsh" data-a="wshare">${ic('sh')}${t('share')}</button>`:''}</div>${D.map(d=>`<h3>${dws(d)}</h3>${W.L.filter(w=>w.d===d).map(it).join('')}`).join('')}`:`<p class="emp">${ic('w')}<span>${t('wem')}</span></p>`}</section>`+credit(),
     `<button type="button" class="go" id="wnw" data-a="wnew">${ic('add')}${t('wnew')}</button>`);
 }
@@ -1088,7 +1353,7 @@ function vMore(){
   const h=S.sch[S.sch.length-1],cy=+TD.slice(0,4),e=S.vac[cy],on=signed()&&S.on,bo=on&&boss(),m=on?link().m:undefined,n=(bo?t('gest'):S.name||'?').trim().split(/\s+/),ini=((n[0]||'?')[0]+(n.length>1?n[n.length-1][0]:'')).toUpperCase();
   return page(banner()+`<section class="hero me"><i class="av" aria-hidden="true">${esc(ini)}</i><div><h1>${bo?t('gest'):esc(S.name||'–')}</h1><p${on?' id="clt"':''}>${on?cloudText():t('c_none')}</p></div></section>
 <section class="card ls"><h2>${bo?t('hof',esc(who())):t('nm1')}</h2>${li('m_nm','own','tW',t('name'),esc(S.name),'sheet','name')}${li('sc','d','tW',t('sch'),t('schh',h.s,h.e,h.p)+'<br>'+h.wd.map((x,i)=>x?WDS[lg()][i]:'').filter(Boolean).join(', '),'sched')}${li('m_vc','V','tV',t('vac'),e===undefined?t('vac0',cy):t('vacs',cy,t('dn',e)),'sheet','vac')}${li('m_cu','m','tX',t('cut'),S.cut?t('cutd',S.cut):t('cut0'),'sheet','cut')}${bo?li('m_pp','key','tF',t('pwof',esc(who())),t('pwofh'),'sheet','pp'):''}</section>
-<section class="card ls"><h2>${t('nm2')}</h2><div class="li">${tl('web','tZ')}<span><b>${t('lang')}</b></span><div class="seg" role="group" aria-label="${esc(t('lang'))}">${[['pt','PT','Português'],['de','DE','Deutsch']].map(x=>`<button type="button" id="l_${x[0]}" aria-pressed="${lg()===x[0]}" data-a="lang" data-v="${x[0]}" aria-label="${x[2]}">${x[1]}</button>`).join('')}</div></div>${LIGA&&!on?li('m_mk','cno','tF',t(S.on?'enter':'mkpw'),t(S.on?'c_auth':'nopw'),'mkpw'):''}${li('m_bk','bk','tV',t('bk'),S.bk?t('bk1',ds(loc(S.bk))):t('bkh'),'sheet','bk')}${APP()?'':li('m_in','inst','tW',t('inst'),t('insth'),'inst')}${on?li('m_pw','key','tF',t(bo?'pwme':'pwm'),'','sheet','pw')+(bo||m===undefined?'':m?`<div class="li" id="m_gi">${tl('own','tZ')}<span><b>${t('gest')}</b><small>${t('gesti')}</small></span></div>`:li('m_ge','own','tZ',t('gestq'),t('gesth'),'sheet','gest'))+li('m_ou','out','tK',t('out'),'','out'):''}</section>
+<section class="card ls"><h2>${t('nm2')}</h2><div class="li">${tl('web','tZ')}<span><b>${t('lang')}</b></span><div class="seg" role="group" aria-label="${esc(t('lang'))}">${[['pt','PT','Português'],['de','DE','Deutsch']].map(x=>`<button type="button" id="l_${x[0]}" aria-pressed="${lg()===x[0]}" data-a="lang" data-v="${x[0]}" aria-label="${x[2]}">${x[1]}</button>`).join('')}</div></div>${LIGA&&!on?li('m_mk','cno','tF',t(S.on?'enter':'mkpw'),t(S.on?'c_auth':'nopw'),'mkpw'):''}${on?avRow():''}${li('m_bk','bk','tV',t('bk'),S.bk?t('bk1',ds(loc(S.bk))):t('bkh'),'sheet','bk')}${APP()?'':li('m_in','inst','tW',t('inst'),t('insth'),'inst')}${on?li('m_pw','key','tF',t(bo?'pwme':'pwm'),'','sheet','pw')+(bo||m===undefined?'':m?`<div class="li" id="m_gi">${tl('own','tZ')}<span><b>${t('gest')}</b><small>${t('gesti')}</small></span></div>`:li('m_ge','own','tZ',t('gestq'),t('gesth'),'sheet','gest'))+li('m_ou','out','tK',t('out'),'','out'):''}</section>
 <section class="card ls"><h2>${t('firm')}</h2>${li('m_fi','firm','tW',FIRM.name,t('firmh'),'sheet','firm')}</section><footer><p>${t('priv')}</p><p>${t('foot').replace(' · ','<br>')}</p><p>${t('ver',VER)}</p></footer>`,'');
 }
 const loc=ms=>{const d=new Date(ms);return mk(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -1101,6 +1366,7 @@ const eye=(id,l,ac,h)=>`<label class="bx sm pw"><span>${l}</span><input type="pa
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-eye]');if(!b)return;e.preventDefault();const i=document.getElementById(b.dataset.eye);if(!i)return;const on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on)});
 
 const SHEET={
+  av:()=>avSheet(),
   async name(){
     const a=await ask({h:t('name'),html:`<label class="bx sm"><span>${t('namep')}</span><input type="text" id="q1" maxlength="60" autocomplete="name" value="${esc(S.name)}"></label><small>${t('nameh')}</small>`,b:[['s',t('save'),'go'],['',t('cancel')]],ok:()=>{G=$('#q1').value.trim();if(!G)$('#q1').setAttribute('aria-invalid','true');return!!G}});
     if(a==='s'&&commit(s=>{s.name=G}))render();
@@ -1133,7 +1399,7 @@ const SHEET={
       ok:async()=>{const p=$('#q1').value;if(p.length<4)return t('n_curta');const L=link();if(!L)return t('c_auth');const r=await call('esf_gestor',{p_tok:L.t,p_senha:p});
         if(r.error==='sessao'){setLink(null);setTimeout(relog,0);return true}
         if(r.error||!r.tok)return t(r.error==='existe'?'gestj':'n_'+(r.error||'pedido'));
-        const M=link()||L;if(!setLink({t:r.tok,n:M.n||0,at:M.at||0,g:1,m:1}))return t('e_full');
+        const M=link()||L;if(!setLink({t:r.tok,n:M.n||0,at:M.at||0,g:1,m:1,av:M.av,c:M.c}))return t('e_full');
         call('esf_sair',{p_tok:L.t},6000);return true}});
     if(a==='s'&&boss()){later(300);render(1);toast(t('gestok'))}
   },
@@ -1189,7 +1455,7 @@ function relog(){if(halfway()){V.wait=1;V.local=1;return}V.wait=0;V.local=0;WF=n
 async function logout(){
   if(Object.keys(S.q).length){N.fail=0;await sync();for(let i=0;i<40&&N.run;i++)await new Promise(r=>setTimeout(r,150))}
   if(!signed())return;const left=Object.keys(S.q).length,a=await ask({h:t('outq'),x:t(left?'outw':'outx'),b:left?[['',t('back'),'go'],['1',t('outf'),'red']]:[['1',t('outy'),'red'],['',t('cancel')]]});if(!a)return;
-  const L=link(),l=lg();if(L)call('esf_sair',{p_tok:L.t},6000);clearTimeout(N.tm);setLink(null);try{localStorage.removeItem(KEY)}catch(e){}
+  const L=link(),l=lg();if(L)call('esf_sair',{p_tok:L.t},6000);clearTimeout(N.tm);setLink(null);try{for(const k of[KEY,KA,KW])localStorage.removeItem(k)}catch(e){}WX={t:0,at:0,hrs:[],al:[],x:''};WXE=null;WXT=0;AV.k='';
   N.st='';N.at=0;N.fail=0;S=fresh();S.lang=l;WF=null;V.tab='d';V.yr=0;V.au=null;openDay(TD);render(1);
 }
 async function cloudSheet(){
@@ -1212,7 +1478,7 @@ function render(top){
   if($('#fd')){upd();fit()}if($('#fw')){updWin();fit()}
   window.scrollTo(0,top?0:y);
   if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement)e.focus({preventScroll:true})}
-  hist();
+  hist();wxTick();
 }
 function toast(x,bad){
   const e=$('#toast');clearTimeout(TT);e.className=bad?'on red':'on';e.innerHTML=(bad?ic('warn'):ic('ok'))+'<span>'+esc(x)+'</span>';TT=setTimeout(()=>{e.className=''},bad?7000:x.length>40?4500:2200);
@@ -1226,7 +1492,7 @@ function ask(o){
     const old=document.activeElement,oid=old&&old.id,w=document.createElement('div'),app=$('#app');w.className='ov';
     w.innerHTML=`<div class="dg" role="dialog" aria-modal="true" aria-labelledby="dgh"><h2 id="dgh" tabindex="-1">${esc(o.h)}</h2>${o.x?`<p>${esc(o.x)}</p>`:''}${o.html||''}<p class="err" id="dge" role="alert" hidden></p><div class="db">${o.b.map((q,i)=>`<button type="button" id="db${i}" class="${q[2]||'pl'}" data-d="${esc(q[0])}">${esc(q[1])}</button>`).join('')}</div></div>`;
     let busy=0;const er=x=>{const q=w.querySelector('#dge');q.hidden=!x;q.textContent=x||''};
-    const end=v=>{if(DLG!==end)return;DLG=null;w.remove();app.inert=false;app.removeAttribute('aria-hidden');document.documentElement.classList.remove('lock');const e=oid&&document.getElementById(oid);if(e&&e.tagName==='BUTTON')e.focus({preventScroll:true});done(v);hist();if(V.wait)setTimeout(render,60)};
+    const end=v=>{if(DLG!==end)return;DLG=null;w.remove();app.inert=false;app.removeAttribute('aria-hidden');document.documentElement.classList.remove('lock');const e=oid&&document.getElementById(oid);if(e&&e.tagName==='BUTTON')e.focus({preventScroll:true});done(v);hist();if(V.wait)setTimeout(render,60);else if(V.re){V.re=0;setTimeout(fromNet,60)}};
     const pick=async v=>{
       if(busy)return;if(!v){end('');return}if(o.now&&o.now[v]){end(v);o.now[v]();return}
       if(o.ok){let r=o.ok(v);if(r&&r.then){busy=1;er('');w.classList.add('busy');r=await r;busy=0;w.classList.remove('busy');if(DLG!==end)return}if(r!==true){er(typeof r==='string'?r:'');return}}
@@ -1245,6 +1511,7 @@ function ask(o){
 const deep=()=>S.ok&&!gate()?(V.tab!=='d'?1:0)+(V.tab==='m'&&V.yr?1:0)+(V.tab==='w'&&WF?1:0)+(DLG?1:0):0;      // quantos passos se está para dentro
 function hist(){clearTimeout(HT);HT=setTimeout(()=>{const n=deep();try{while(HD<n)history.pushState({esf:++HD},'')}catch(e){}},0)}
 window.addEventListener('popstate',()=>{
+  if(location.hash.length>1)return;                            // veio de um aviso: quem trata é o goTo
   HD=(history.state&&history.state.esf)||0;if(!S.ok)return;    // cada passo sabe a que distância está do princípio: nunca se sai da página por engano
   if(DLG)DLG('');
   else if(V.tab==='w'&&WF)leave().then(ok=>{if(ok)render(1);else hist()});
@@ -1333,8 +1600,10 @@ const ACT={
   wper:v=>{const p=V.wp;if(p.k==='s'){const y=p.y+ +v;if(y>=Y0&&y<Y1)V.wp={k:'s',y}}else{const m=p.y*12+p.m+ +v,y=Math.floor(m/12);if(y>=Y0&&y<=Y1)V.wp={k:'m',y,m:m-y*12}}render()},
   wkind:v=>{const p=V.wp;if(v===p.k)return;if(v==='s')V.wp={k:'s',y:p.m>=6?p.y:p.y-1};else{const s=winSpan(p);V.wp=TD>=s[0]&&TD<=s[1]?{k:'m',y:+TD.slice(0,4),m:+TD.slice(5,7)-1}:{k:'m',y:p.y,m:11}}render()},
   snooze:()=>{commit(s=>{s.bz=Date.now()+7*864e5});render()},
-  lang:v=>{const n=$('#hn')||$('#au_n'),p=$('#au_p'),w=p&&p.value;if(n)V.nm=n.value;if(S.ok)commit(s=>{s.lang=v});else S.lang=v;render();const q=$('#au_p');if(q&&w)q.value=w},
+  lang:v=>{const n=$('#hn')||$('#au_n'),p=$('#au_p'),w=p&&p.value;if(n)V.nm=n.value;if(S.ok)commit(s=>{s.lang=v});else S.lang=v;render();avSync();const q=$('#au_p');if(q&&w)q.value=w},
   sheet:v=>{const a=v.split('|');SHEET[a[0]](a[1])},govac:v=>SHEET.vac(v),cloud:()=>cloudSheet(),out:()=>logout(),
+  gomiss:v=>go('m',()=>{const a=pk(v);V.y=a[0];V.m=a[1]}),
+  wxgo:()=>go('w'),wxno:()=>{const e=wxEv();WX.x=TD+'|'+(e?e.lvl:4);wxSave();render()},wxre:()=>wxTick(1),avgo:()=>avSheet(),avno:()=>{avSet('0');render()},
   ilater:()=>{commit(s=>{s.iz=Date.now()+3*864e5});render()},goon:()=>{V.go=1;render(1)},noinst:()=>{commit(s=>{s.ih=1});render()},
   inst:()=>{if(BIP)ACT.instnow();else ask({h:t('inst'),html:install(),b:[['',t('ok'),'go']]})},
   instnow:async()=>{if(!BIP)return;const p=BIP;BIP=null;try{p.prompt();await p.userChoice}catch(e){}render()},
@@ -1366,16 +1635,37 @@ window.addEventListener('storage',e=>{
 function newDay(){const n=today();if(n===TD)return;const was=TD;TD=n;if(!S.ok||DLG||WF)return;if(V.k===was&&!dirty())openDay(n);render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});window.addEventListener('pageshow',newDay);window.addEventListener('focus',newDay);setInterval(newDay,30000);
 
+/* Tocar num aviso abre logo a página certa: #w = Winter, #d-2026-12-17 = esse dia */
+const spot=h=>{const m=/^#(?:(w)|d-(\d{4}-\d\d-\d\d))$/.exec(h||'');return m&&(m[1]||isDay(m[2]))?m:null};
+function takeHash(){let h='';try{h=location.hash;if(h.length>1)history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}return spot(h)}
+function goTo(m){if(!m||!S.ok||gate())return;if(DLG)DLG('');setTimeout(()=>{if(DLG)return;if(m[1]){if(V.tab!=='w')go('w')}else if(V.tab!=='d'||V.k!==m[2])go('d',()=>openDay(m[2]))},0)}
+window.addEventListener('hashchange',()=>goTo(takeHash()));
+/* Versão nova no GitHub: ao voltar à app, se nada estiver a meio, entra sozinha. Uma tentativa por versão de cada vez que a app é aberta */
+let UPT=Date.now();const verN=v=>{const q=String(v).split('.');return(+q[0]||0)*1e6+(+q[1]||0)*1e3+(+q[2]||0)};
+const calm=()=>S.ok&&!gate()&&!DLG&&!BUSY&&!AV.bs&&!V.load&&!halfway()&&!(V.tab==='w'&&WF)&&!/INPUT|SELECT/.test((document.activeElement||{}).tagName||'');
+async function newer(){
+  const now=Date.now();if(location.protocol!=='https:'||now-UPT<6e5||navigator.onLine===false||!calm())return;UPT=now;
+  try{
+    const u=location.origin+location.pathname,r=await fetch(u,{cache:'no-cache',credentials:'same-origin'});if(!r.ok||r.redirected)return;
+    const c=r.clone(),m=/<meta name="esf-ver" content="([\d.]+)">/.exec(await r.text());if(!m||verN(m[1])<=verN(VER)||sessionStorage.getItem('esf.nv')===m[1])return;
+    try{await(await caches.open('esf-horas-1')).put(u,c)}catch(e){}
+    if(!calm())return;sessionStorage.setItem('esf.nv',m[1]);location.reload();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!S)return;newer();wxTick();if(V.tab==='s'&&!DLG)render()});
+setInterval(()=>{if(S&&!document.hidden){wxTick();if(V.tab==='d'&&WX.t)wxShow()}},3e5);
+
 function start(){
   S=read();if(!S){S=fresh();try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t')}catch(e){BLOCK=1}}
-  try{if(history.state)history.replaceState(null,'')}catch(e){}    // página recarregada: começa-se do princípio
+  const at=takeHash();try{if(history.state)history.replaceState(null,'')}catch(e){}    // página recarregada: começa-se do princípio
+  wxLoad();
   const a=pk(TD),L=link();let lost=0;if(LIGA&&L){N.at=L.at||0;N.st='wait';if(!S.on||!S.ok){lost=!S.ok;join(S);S.ok=1;BAD=0;again0();keepS(S)}}
-  V={tab:'d',k:TD,y:a[0],m:a[1],yr:0,wp:{k:'m',y:a[0],m:a[1]},go:0,nm:'',au:null,local:0,load:lost?1:0,wait:0};openDay(TD);render();if(lost)first();else later(50);
+  V={tab:'d',k:TD,y:a[0],m:a[1],yr:0,wp:{k:'m',y:a[0],m:a[1]},go:0,nm:'',au:null,local:0,load:lost?1:0,wait:0,re:0};openDay(at&&at[2]?at[2]:TD);if(at&&at[1]&&S.ok&&!gate())V.tab='w';render();if(lost)first();else later(50);
   try{
     const p=location.origin+location.pathname,m={id:p,name:'ESF Horas',short_name:'ESF Horas',description:'App privada para apontar horas de trabalho',lang:'pt-PT',start_url:p,scope:p,display:'standalone',background_color:'#eef2ff',theme_color:'#ffffff',icons:ICONS};
     if(/^http/.test(p)){const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l)}
   }catch(e){}
-  try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('esf-sw.js',{scope:location.pathname,updateViaCache:'none'}).catch(()=>{})}catch(e){}
+  try{if('serviceWorker'in navigator&&location.protocol==='https:'){swReg().catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&typeof e.data.go==='string')goTo(spot(e.data.go))})}}catch(e){}
 }
 start();
 </script></body></html>
