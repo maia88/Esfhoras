@@ -4,8 +4,8 @@
      © 2026 André Maia. Todos os direitos reservados. O logótipo ESF é da ESF Hausmeisterservice GmbH.
      Previsão do tempo e avisos oficiais: Deutscher Wetterdienst (DWD), pela API aberta Bright Sky.
      Tipo de letra: Poppins, © The Poppins Project Authors (Indian Type Foundry), licença SIL Open Font License 1.1. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gMMXOx1fawi/0jZcBVV6fx0D6dS6kXhgSBTys8JHwtk='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; manifest-src blob: data:; worker-src 'self'; connect-src 'self' https://*.supabase.co https://api.brightsky.dev; form-action 'none'; base-uri 'none'">
-<meta name="esf-ver" content="3.0"><meta name="esf-url" content="https://kjwxckmhqxspzcoketkb.supabase.co"><meta name="esf-key" content="sb_publishable_wI-4mLlDEvgNLi_m8h7U7w_2r0aZ17c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zf4Tp+Xaqqzvr5IFidy3dcdpS5eNIABW/x0V/hl3myM='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; manifest-src blob: data:; worker-src 'self'; connect-src 'self' https://*.supabase.co https://api.brightsky.dev; form-action 'none'; base-uri 'none'">
+<meta name="esf-ver" content="3.1"><meta name="esf-url" content="https://kjwxckmhqxspzcoketkb.supabase.co"><meta name="esf-key" content="sb_publishable_wI-4mLlDEvgNLi_m8h7U7w_2r0aZ17c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ESF Horas</title><meta name="description" content="App privada para apontar horas de trabalho."><meta name="author" content="André Maia"><meta property="og:title" content="ESF Horas"><meta property="og:description" content="App privada para apontar horas de trabalho.">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="google" content="notranslate"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
@@ -181,7 +181,7 @@ input::placeholder{color:var(--mut);opacity:.8;font-weight:400}
 .act>*{margin:.25rem}
 .res{flex:100 1 min(7rem,34vw);min-width:0;line-height:1.2;padding:0 min(.625rem,2.4vw)}
 .res b{font-weight:700;font-size:min(1.3125rem,6vw);margin-right:.375rem;white-space:nowrap}
-.res em{font-weight:700;color:var(--X)}
+.res em{font-weight:700;font-size:min(1rem,4.4vw);color:var(--X)}
 .res em.am,.res small.am{color:var(--F)}
 .res small{display:block;margin-top:.0625rem;font-weight:600}
 .go{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.375rem 1.125rem;border-radius:1.0625rem;background:var(--pri);color:#fff;font-weight:700;font-size:min(1.0625rem,5.4vw);line-height:1.15;box-shadow:var(--shp)}
@@ -218,12 +218,12 @@ input::placeholder{color:var(--mut);opacity:.8;font-weight:400}
 .rw+.rw,.li+.li{border-top:1px solid var(--line)}
 .rw .tl,.li .tl{margin-right:min(.8125rem,3.4vw)}
 .rw>span{flex:1 1 min(7rem,34vw);min-width:0}.li>span{flex:1 1 0;min-width:0}
-.rw span b,.li span b{display:block;font-weight:600}
+.rw span b,.li span b{display:block;font-weight:600;font-size:min(1em,5.3vw)}
 .rw small,.li small{display:block}
 .rw{flex-wrap:wrap}
-.rw>strong{margin-left:auto;padding-left:.75rem;white-space:nowrap;font-weight:700;font-size:1.0625rem}
+.rw>strong{margin-left:auto;padding-left:min(.75rem,2.4vw);white-space:nowrap;font-weight:700;font-size:1.0625rem}
 .li>.i{width:min(1.125rem,5vw);height:min(1.125rem,5vw);color:var(--mut);margin-left:.5rem;stroke-width:2.4}
-.li .seg{flex:none;width:min(7.5rem,40vw);margin-left:.5rem}
+.li .seg{flex:none;width:min(7.5rem,34vw);margin-left:.5rem}.li .seg button{padding:.25rem min(.625rem,1.8vw)}
 .lk{color:var(--ptx);font-weight:600;text-align:left;min-height:1.75rem;text-decoration:underline;text-underline-offset:.2em}
 .yr{display:grid;grid-template-columns:minmax(0,1fr) min(4.75rem,22vw) min(4.5rem,21vw) 1.25rem;align-items:center;width:100%;min-height:2.875rem;text-align:right;font-size:min(1rem,4.5vw)}
 .yr+.yr{border-top:1px solid var(--line)}
@@ -414,13 +414,13 @@ function check(ps){
   return t>1440?{i:ps.length-1,c:'e_over',f:'e'}:null;
 }
 
-/* Férias ou doença de um dia até outro. Fins de semana não contam, um feriado fica como feriado e um dia já registado não se altera.
+/* Férias ou doença de um dia até outro. Fins de semana não contam, um feriado fica como feriado (também se for o primeiro dia) e um dia já registado não se altera.
    Única exceção: quem adoece nas férias marca a doença por cima, e esses dias de férias voltam a ficar por gozar. */
 function plan(S,a,b,t){
   const o={set:[],same:[],hol:[],skip:[]};if(!isDay(b)||b<a)return o;
   for(let k=a,i=0;k<=b&&i<800;k=plus(k,1),i++){
     if(!works(S,k))continue;const r=S.days[k];
-    if(k===a){o.set.push(k);continue}
+    if(k===a){(b>a&&holiday(k)?o.hol:o.set).push(k);continue}
     if(holiday(k)){if(!r)o.hol.push(k);else if(r.t!=='F')o.skip.push(k);continue}
     if(!r||(t==='K'&&(r.t==='V'||r.t==='Z')&&!r.p.length))o.set.push(k);else if(r.t===t)o.same.push(k);else o.skip.push(k);
   }
@@ -457,7 +457,7 @@ function winCheck(f,now){
 
 /* ===== Dados guardados no telemóvel ===== */
 const CUT=20;                                                     // as horas extra contam do dia 21 ao dia 20
-const fresh=()=>({app:'esf-horas',v:3,ok:0,name:'',lang:'',sch:[SCH()],cut:CUT,vac:{},days:{},win:{},t0:today(),su:{},del:{},q:{},on:0,skip:0,bk:0,bz:0,ih:0,iz:0});
+const fresh=()=>({app:'esf-horas',v:3,ok:0,name:'',lang:'',sch:[SCH()],cut:CUT,vac:{},days:{},win:{},t0:today(),su:{},del:{},q:{},on:0,skip:0,bk:0,bz:0,ih:0,iz:0,vz:0});
 const rec=(t,p,n)=>({t,p:p.map(x=>[x[0].slice(0,5),x[1].slice(0,5),Math.round(+x[2]||0)]),n:(n||'').trim().slice(0,120),u:0});
 const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),T5=s=>typeof s==='string'&&/^\d\d:\d\d$/.test(s)&&!isNaN(mins(s)),nr=(v,a,b,d)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b?v:d,str=(v,m)=>typeof v==='string'?v.slice(0,m):'';
 const WID_=/^[A-Za-z0-9-]{8,40}$/;
@@ -479,7 +479,7 @@ const okVac=n=>nr(n,0,99,-1)>=0;
 /* Até à versão 2.1 o fecho começava em «fim do mês». Quem nunca o escolheu à mão (hora até 2) passa para o dia 20; quem o escolheu fica como está */
 function cut20(S){if(S.cut||(S.su.cut||0)>2)return false;S.cut=CUT;S.su.cut=3;if(S.on)S.q['s:cut']=1;return true}
 /* Os dados da versão anterior ganham o que lhes falta */
-function upgrade(o){const f=fresh();if(!(o.v>=2)){o.su={name:2,cut:2,sch:2,t0:2};for(const y in o.vac)o.su['v'+y]=2}for(const k of['win','su','del','q'])if(!obj(o[k]))o[k]={};for(const k of['on','skip','bk','bz','ih','iz','ok','cut'])if(typeof o[k]!=='number')o[k]=f[k];for(const k of['name','lang'])if(typeof o[k]!=='string')o[k]='';cut20(o);o.v=3;return o}
+function upgrade(o){const f=fresh();if(!(o.v>=2)){o.su={name:2,cut:2,sch:2,t0:2};for(const y in o.vac)o.su['v'+y]=2}for(const k of['win','su','del','q'])if(!obj(o[k]))o[k]={};for(const k of['on','skip','bk','bz','ih','iz','vz','ok','cut'])if(typeof o[k]!=='number')o[k]=f[k];for(const k of['name','lang'])if(typeof o[k]!=='string')o[k]='';cut20(o);o.v=3;return o}
 const sound=o=>obj(o)&&obj(o.days)&&obj(o.vac)&&isDay(o.t0)&&Array.isArray(o.sch)&&o.sch.length>0&&o.sch.every(h=>obj(h)&&Array.isArray(h.wd))
   &&Object.keys(o.days).every(k=>{const d=o.days[k];return isDay(k)&&obj(d)&&TY.indexOf(d.t)>=0&&Array.isArray(d.p)&&d.p.every(Array.isArray)})&&(o.win===undefined||(obj(o.win)&&Object.keys(o.win).every(i=>obj(o.win[i])&&isDay(o.win[i].d)&&T5(o.win[i].a)&&T5(o.win[i].b))));
 /* Uma cópia pode vir de qualquer lado. Devolve null se não for uma cópia desta app. */
@@ -680,6 +680,9 @@ const WDS={pt:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],de:DEW};
 const MOL={pt:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],de:DEM};
 const TXT={
 pt:{
+  /* 3.1 */
+  cont:'Continuas onde ficaste. Ainda falta guardar.',cl:'Este registo mudou entretanto',clx:'Noutro telemóvel, {0}: {1}. Se guardares, fica o teu.',cly:'Foi apagado noutro telemóvel. Se guardares, volta a existir.',cl1:'Guardar o meu',clr:'Este registo mudou entretanto. Vê outra vez.',
+  hwrk:'É feriado, mas assim as horas contam como normais.',hwrkb:'Contar como extra',vacn:'Ainda por definir.',vleft:(y,n)=>'De '+y+(n===1?' sobrou 1 dia.':' sobraram '+num(n)+' dias.'),vacb:'Definir',
   /* 3.0: mês, dias por registar, quem mudou, neve e avisos */
   mis:'Por registar',mleft:'Faltam {0} h',mfull:'Mês completo',mall:'Ver todos no mês',byg:'Alterado pelo gestor, {0}',
   wxT:'Neve e gelo',wxl0:'Sem risco de neve ou gelo',wxl1:'Risco baixo de neve ou gelo',wxl2:'Risco médio de neve ou gelo',wxl3:'Risco alto de neve ou gelo',wxl4:'Risco muito alto de neve ou gelo',wxc0:'sem risco',wxc1:'risco baixo',wxc2:'risco médio',wxc3:'risco alto',wxc4:'risco muito alto',
@@ -752,6 +755,8 @@ pt:{
   srvn:['Tratamento de casas e terrenos','jardins e espaços verdes','limpeza de escritórios e edifícios','pequenas obras e reparações','técnica de edifícios','serviço de inverno']
 },
 de:{
+  cont:'Weiter, wo du aufgehört hast. Noch nicht gespeichert.',cl:'Dieser Eintrag wurde inzwischen geändert',clx:'Auf einem anderen Handy, {0}: {1}. Wenn du speicherst, gilt deiner.',cly:'Er wurde auf einem anderen Handy gelöscht. Wenn du speicherst, gibt es ihn wieder.',cl1:'Meinen speichern',clr:'Dieser Eintrag wurde inzwischen geändert. Bitte noch einmal ansehen.',
+  hwrk:'Feiertag, aber so zählen die Stunden als normale Stunden.',hwrkb:'Als Überstunden zählen',vacn:'Noch offen.',vleft:(y,n)=>'Aus '+y+' übrig: '+num(n)+(n===1?' Tag.':' Tage.'),vacb:'Eintragen',
   mis:'Fehlt noch',mleft:'Noch {0} Std.',mfull:'Monat komplett',mall:'Alle im Monat ansehen',byg:'Vom Administrator geändert, {0}',
   wxT:'Schnee und Glätte',wxl0:'Keine Gefahr durch Schnee oder Glätte',wxl1:'Geringes Risiko für Schnee oder Glätte',wxl2:'Mittleres Risiko für Schnee oder Glätte',wxl3:'Hohes Risiko für Schnee oder Glätte',wxl4:'Sehr hohes Risiko für Schnee oder Glätte',wxc0:'kein Risiko',wxc1:'geringes Risiko',wxc2:'mittleres Risiko',wxc3:'hohes Risiko',wxc4:'sehr hohes Risiko',
   wxr0:'In den nächsten 36 Stunden.',wxrs:'Schnee, {0} cm',wxlt1:'weniger als 1',wxrz:'Gefrierender Regen',wxrg:'Glätte wahrscheinlich',wxrc:'Es liegt noch Schnee oder Eis',wxrc2:'Streugut und Schaufel bereithalten',wxro:'Amtliche Warnung: {0}',wxks:'Schnee',wxki:'Glätte',wxa1:'Kalte Morgenstunden: auf glatte Stellen achten.',
@@ -867,19 +872,24 @@ async function sync(){
   }finally{clearTimeout(slow);N.run=0}
   if(good){N.fail=0;N.why=''}
   cloud(good?'ok':navigator.onLine===false||N.why==='net'?'off':N.why?'err':'wait');
-  if(ch.length)fromNet(ch);if(good)avSync();
+  if(ch.length)fromNet();if(good)avSync();
   if(N.again)later(50);else if(!good)later([4e3,15e3,6e4,3e5][Math.min(N.fail,3)]);
   return good;
 }
 function later(ms){clearTimeout(N.tm);if(LIGA&&S&&S.on&&link())N.tm=setTimeout(sync,ms)}
 /* Guarda no telemóvel sem marcar nada para enviar (é o que veio da internet) */
 function keepS(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){return false}S=o;return true}
-/* Chegaram coisas de outro telemóvel: mostra-as, sem tocar no que está a meio de ser escrito */
-function fromNet(ch){
-  if(!S.ok)return;if(DLG){V.re=1;return}const mine=V.tab==='d'&&dirty();if(V.tab==='w'&&WF)return;
-  if(!mine)openDay(V.k);const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&(mine||V.tab!=='d'))return;render();
+/* Chegaram coisas de fora (outro telemóvel, outro separador, um dia novo): mostra-as, sem tocar no que está a meio de ser escrito.
+   Com um campo aberto fechava-se o relógio do telemóvel e com o dedo num botão perdia-se o toque: nesses dois casos espera que acabe */
+let PDN=0,PDT=0,RDT=0;const press=n=>{clearTimeout(PDT);PDN=n?1:0;if(n)PDT=setTimeout(()=>{PDN=0},n)};
+for(const x of[['pointerdown',1500],['pointerup',400],['click',1],['pointercancel',0]])window.addEventListener(x[0],()=>press(x[1]),true);
+const hold=()=>!!PDN||/^(INPUT|SELECT)$/.test((document.activeElement||{}).tagName||'');
+function fromNet(){
+  clearTimeout(RDT);if(!S.ok||gate())return;if(DLG){V.re=1;return}if(V.tab==='w'&&WF)return;
+  if(hold()){RDT=setTimeout(fromNet,200);return}
+  if(V.tab!=='d'||!dirty())openDay(V.nk||V.k);V.nk='';render();
 }
-function cloud(st){N.st=st;const e=document.getElementById('cl');if(e){const n=cloudBtn();const w=document.createElement('div');w.innerHTML=n;e.replaceWith(w.firstChild)}const x=document.getElementById('clt');if(x)x.textContent=cloudText()}
+function cloud(st){N.st=st;const e=document.getElementById('cl'),s=st||'wait';if(e){e.className='cl c-'+s;e.setAttribute('aria-label',cloudText());e.innerHTML=ic(cloudIc[s]||'cup')}const x=document.getElementById('clt');if(x)x.textContent=cloudText()}
 window.addEventListener('online',()=>{N.fail=0;later(200)});window.addEventListener('offline',()=>{if(N.st)cloud('off')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)later(150)});
 setInterval(()=>{if(!document.hidden&&!N.run&&LIGA&&S&&S.on&&link()&&Date.now()-N.at>12e4&&!N.fail)sync()},3e4);
@@ -976,7 +986,7 @@ function wxEv(){
 }
 /* Mostra o que mudou sem redesenhar a página: o cartão no Winter e o aviso no primeiro ecrã */
 function wxShow(){
-  if(!S.ok||gate()||V.load)return;const e=document.getElementById('neve');if(e&&V.tab==='w'&&!WF){const w=document.createElement('div');w.innerHTML=wxCard();if(w.firstChild)e.replaceWith(w.firstChild);return}
+  if(!S.ok||gate()||V.load)return;if(PDN){setTimeout(wxShow,200);return}const e=document.getElementById('neve');if(e&&V.tab==='w'&&!WF){const w=document.createElement('div');w.innerHTML=wxCard();if(w.firstChild)e.replaceWith(w.firstChild);return}
   const b=document.getElementById('bns'),a=document.activeElement;if(b&&!DLG&&!dirty()&&!(a&&(a.tagName==='INPUT'||b.contains(a))))b.innerHTML=banner();
 }
 const wxGone=l=>{const q=WX.x.split('|');return q[0]===TD&&+q[1]>=l};
@@ -1119,7 +1129,7 @@ const ic=n=>'<svg class="i i-'+n+'" viewBox="0 0 24 24" aria-hidden="true" focus
 const tl=(n,c)=>'<i class="tl '+(c||'tW')+'">'+ic(n)+'</i>';
 
 /* ===== Estado ===== */
-const KEY='esf.horas',VER='3.0',$=s=>document.querySelector(s);
+const KEY='esf.horas',VER='3.1',$=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S=null,V=null,F=null,G=null,WF=null,TD=today(),BIP=null,BAD=0,KEPT=0,BLOCK=0,DLG=null,HD=0,HT=0,BUSY=0,TT=0;
 const L0=/^de/i.test(navigator.language||'')?'de':'pt',lg=()=>(S&&S.lang)||L0;
@@ -1154,29 +1164,33 @@ let KP=0;function keep(){if(KP)return;KP=1;try{if(navigator.storage&&navigator.s
 
 /* ===== O dia que está aberto ===== */
 function openDay(k){
-  V.k=k;const r=S.days[k],h=sched(S,k),w=works(S,k);
-  F={k,work:w,rec:!!r&&(w||r.t==='W'),t:r?(w?r.t:'W'):(w&&holiday(k)?'F':'W'),p:(r&&r.p.length?r.p:[[h.s,h.e,h.p]]).map(x=>x.slice()),also:!!(r&&r.t!=='W'&&r.p.length),n:r?r.n||'':'',nn:!!(r&&r.n),to:k,po:{},err:null};
+  V.k=k;V.nk='';const r=S.days[k],h=sched(S,k),w=works(S,k);
+  F={k,work:w,rec:!!r&&(w||r.t==='W'),t:r?(w?r.t:'W'):(w&&holiday(k)?'F':'W'),p:(r&&r.p.length?r.p:[[h.s,h.e,h.p]]).map(x=>x.slice()),also:!!(r&&r.t!=='W'&&r.p.length),n:r?r.n||'':'',nn:!!(r&&r.n),to:k,po:{},err:null,src:asDay(r)};
   F.base=sig();
 }
+const asDay=r=>r?JSON.stringify([r.t,r.p,r.n||'']):'',asWin=w=>w?JSON.stringify([w.d,w.a,w.b,w.l,w.c,w.s,w.x,w.z,w.n]):'';
 const hasP=()=>F.t==='W'||F.also;
 const sig=()=>JSON.stringify([F.t,hasP()?F.p.map(p=>[(p[0]||'').slice(0,5),(p[1]||'').slice(0,5),+p[2]||0]):[],F.n.trim(),F.t==='V'||F.t==='K'?F.to:'']);
 const dirty=()=>!!F&&sig()!==F.base;
 const ranged=()=>(F.t==='V'||F.t==='K')&&!(F.rec&&S.days[F.k]&&S.days[F.k].t===F.t);
 const problem=()=>(hasP()&&check(F.p))||(ranged()&&(!isDay(F.to)||F.to<F.k||F.to>plus(F.k,366))?{i:0,c:isDay(F.to)&&F.to>F.k?'e_far':'e_to',f:'to'}:null);
 function show(el){if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}
-function saveDay(){
+/* O registo foi mudado ou apagado noutro telemóvel enquanto aqui estava aberto: não se substitui sem perguntar. Devolve '1' para guardar, 'n' para deixar o outro, '' para voltar */
+const clash=(u,x)=>ask({h:t('cl'),x:x?t('clx',when(u),x):t('cly'),b:[['1',t('cl1'),'go'],['n',t('nosv')],['',t('back')]]});
+async function saveDay(){
   const e=problem();if(e){F.err=e;upd();show(document.getElementById(e.f+e.i));return false}
+  const by=r=>{if(boss())r.w=2;return r},r=by(rec(F.t,hasP()?F.p:[],F.n)),k=F.k,z=S.days[k],q0=asDay(z);      // w: a última alteração foi do gestor
+  if(q0!==F.src&&q0!==asDay(r)){const a=await clash(z&&z.u,z&&(z.t==='W'?'':t(z.t)+(z.p.length?', ':''))+z.p.map(p=>p[0]+'–'+p[1]).join(', '));if(a!=='1'){if(a){openDay(k);render()}return!!a}}
   const o=ranged()&&F.to!==F.k?plan(S,F.k,F.to,F.t):null;
-  const by=r=>{if(boss())r.w=2;return r},r=by(rec(F.t,hasP()?F.p:[],F.n)),k=F.k;      // w: a última alteração foi do gestor
-  if(!commit(s=>{s.days[k]=r;if(o){for(const q of o.set)if(q!==k)s.days[q]=by(rec(F.t,[],F.n));for(const q of o.hol)s.days[q]=by(rec('F',[],''))}}))return false;
+  if(!commit(s=>{s.days[k]=r;if(o){for(const q of o.set)if(q!==k)s.days[q]=by(rec(F.t,[],F.n));for(const q of o.hol)s.days[q]=by(q===k?rec('F',hasP()?F.p:[],F.n):rec('F',[],''))}}))return false;
   openDay(k);render();if(o&&o.skip.length)toast(t('saved')+'. '+t('rS',o.skip.length)+'.');else say(t('saved'));keep();return true;
 }
 async function delDay(){
   const k=F.k,r=S.days[k];if(!r)return;const n=run(S,k);let a;
   if(n.length>1)a=await ask({h:t('delq'),x:t('del'+r.t,ds(n[0]),ds(n[n.length-1])),b:[['1',t('delone'),'red'],['*',t('delall',ds(n[0]),ds(n[n.length-1])),'red'],['',t('cancel')]]});
   else a=await ask({h:t('delq'),x:t('delq1',dl(k,1)),b:[['1',t('yesdel'),'red'],['',t('cancel')]]});
-  if(!a)return;
-  if(commit(s=>{for(const q of a==='*'?n:[k])delete s.days[q]})){openDay(k);render();toast(t('deleted'))}
+  if(!a)return;if(asDay(S.days[k])!==asDay(r)){openDay(k);render();toast(t('clr'),1);return}      // mudou noutro telemóvel com a pergunta aberta
+  if(commit(s=>{for(const q of a==='*'?n:[k])if(s.days[q]&&s.days[q].t===r.t)delete s.days[q]})){openDay(k);render();toast(t('deleted'))}
 }
 /* Antes de sair de um dia ou de um registo do Winter com alterações por guardar, pergunta. */
 async function leave(){
@@ -1230,6 +1244,7 @@ function vDay(){
   const k=V.k,w=dow(k),h=holiday(k),r=S.days[k];let b='';
   if(F.work)b+=`<div class="ty" role="group" aria-label="${esc(dw(k))}">${TY.map(x=>`<button type="button" id="ty${x}" class="t${x}" aria-pressed="${F.t===x}" data-a="type" data-v="${x}">${tl(x,'t'+x)}<span>${t(x)}</span></button>`).join('')}</div>`;
   else b+=`<p class="inf">${t(w===5?'we5':w===6?'we6':'we')}</p>`;
+  if(h&&F.work&&F.t==='W')b+=`<p class="inf">${t('hwrk')} <button type="button" class="lk" id="hx" data-a="holx">${t('hwrkb')}</button></p>`;
   if(F.t!=='W'){
     const c0=calc(S,k,{t:F.t,p:[],n:''});
     if(h&&(F.t==='V'||F.t==='K'))b+=`<p class="inf">${t(F.t==='V'?'hvac':'hsick')}</p>`;
@@ -1282,6 +1297,7 @@ function banner(){
     const n=Object.keys(S.days).length,z=Date.now(),old=S.bk?z-S.bk>31*864e5:plus(firstDay(S),14)<=TD;
     if(n>=5&&old&&z>S.bz)return bn('bk',t('bkm'),t(S.bk?'bkm1':'bkm0'),b1('bb','backup',t('bks'))+b2('bl','snooze'));
   }
+  if(V.tab==='d'){const y=+TD.slice(0,4);if(+TD.slice(5,7)<4&&S.vac[y]===undefined&&S.vac[y-1]!==undefined&&Date.now()>S.vz)return bn('V',t('vacy',y),t('vacn')+' '+vacLeft(y),b1('bv','govac',t('vacb'))+b2('bw','vlater'))}
   return'';
 }
 
@@ -1316,10 +1332,11 @@ function vYear(){
 const uid=()=>{const c=window.crypto;if(c&&c.randomUUID)try{return c.randomUUID()}catch(e){}const a=new Uint8Array(16);c.getRandomValues(a);return Array.from(a,x=>(x<16?'0':'')+x.toString(16)).join('')};
 const winSig=()=>JSON.stringify([WF.d,WF.a.slice(0,5),WF.b.slice(0,5),WF.l.trim(),WF.c,WF.s,bags(WF.x),bags(WF.z),WF.n.trim()]);
 const bs=n=>n?num(n):'';
-function openWin(i){const w=i?S.win[i]:null;if(i&&!w)return;WF=w?{i,ed:1,d:w.d,a:w.a,b:w.b,l:w.l,c:w.c,s:w.s,x:bs(w.x),z:bs(w.z),n:w.n,err:null}:{i:uid(),ed:0,d:TD,a:'',b:'',l:'',c:0,s:0,x:'',z:'',n:'',err:null};WF.base=winSig()}
-function saveWin(){
+function openWin(i){const w=i?S.win[i]:null;if(i&&!w)return;WF=w?{i,ed:1,d:w.d,a:w.a,b:w.b,l:w.l,c:w.c,s:w.s,x:bs(w.x),z:bs(w.z),n:w.n,err:null,src:asWin(w)}:{i:uid(),ed:0,d:TD,a:'',b:'',l:'',c:0,s:0,x:'',z:'',n:'',err:null};WF.base=winSig()}
+async function saveWin(){
   const e=winCheck(WF,TD);if(e){WF.err=e;updWin();show(document.getElementById(e.f));return false}
-  const f=WF,w={d:f.d,a:f.a.slice(0,5),b:f.b.slice(0,5),l:f.l.trim().slice(0,80),c:f.c?1:0,s:f.s?1:0,x:bags(f.x),z:bags(f.z),n:f.n.trim().slice(0,120),u:0};
+  const f=WF,w={d:f.d,a:f.a.slice(0,5),b:f.b.slice(0,5),l:f.l.trim().slice(0,80),c:f.c?1:0,s:f.s?1:0,x:bags(f.x),z:bags(f.z),n:f.n.trim().slice(0,120),u:0},z=S.win[f.i];
+  if(f.ed&&asWin(z)!==f.src&&asWin(z)!==asWin(w)){const a=await clash(z&&z.u,z&&dws(z.d)+', '+z.a+'–'+z.b+(z.l?', '+z.l:''));if(a!=='1'){if(a){WF=null;render(1)}return!!a}}
   if(!commit(s=>{s.win[f.i]=w}))return false;
   WF=null;const p=winSpan(V.wp);if(w.d<p[0]||w.d>p[1])V.wp={k:'m',y:+w.d.slice(0,4),m:+w.d.slice(5,7)-1};render(1);say(t('saved'));keep();return true;
 }
@@ -1347,7 +1364,8 @@ function vWin(){
 }
 
 /* ===== Mais ===== */
-const vacText=y=>{const e=S.vac[y],u=vacUsed(S,y);return e===undefined?(u?t('dn',u)+'.':''):t('used',num(u),num(Math.round((e-u)*10)/10))+'.'};
+const vacLeft=y=>{const e=S.vac[y-1],n=e===undefined?0:Math.round((e-vacUsed(S,y-1))*10)/10;return n>0?t('vleft',y-1,n):''};
+const vacText=y=>{const e=S.vac[y],u=vacUsed(S,y);return e===undefined?[u?t('dn',u)+'.':'',vacLeft(y)].filter(Boolean).join(' '):t('used',num(u),num(Math.round((e-u)*10)/10))+'.'};
 const li=(id,i,c,h,x,a,v)=>`<button type="button" class="li" id="${id}" data-a="${a}"${v?` data-v="${v}"`:''}>${tl(i,c)}<span><b>${h}</b>${x?`<small>${x}</small>`:''}</span>${ic('r')}</button>`;
 function vMore(){
   const h=S.sch[S.sch.length-1],cy=+TD.slice(0,4),e=S.vac[cy],on=signed()&&S.on,bo=on&&boss(),m=on?link().m:undefined,n=(bo?t('gest'):S.name||'?').trim().split(/\s+/),ini=((n[0]||'?')[0]+(n.length>1?n[n.length-1][0]:'')).toUpperCase();
@@ -1455,7 +1473,7 @@ function relog(){if(halfway()){V.wait=1;V.local=1;return}V.wait=0;V.local=0;WF=n
 async function logout(){
   if(Object.keys(S.q).length){N.fail=0;await sync();for(let i=0;i<40&&N.run;i++)await new Promise(r=>setTimeout(r,150))}
   if(!signed())return;const left=Object.keys(S.q).length,a=await ask({h:t('outq'),x:t(left?'outw':'outx'),b:left?[['',t('back'),'go'],['1',t('outf'),'red']]:[['1',t('outy'),'red'],['',t('cancel')]]});if(!a)return;
-  const L=link(),l=lg();if(L)call('esf_sair',{p_tok:L.t},6000);clearTimeout(N.tm);setLink(null);try{for(const k of[KEY,KA,KW])localStorage.removeItem(k)}catch(e){}WX={t:0,at:0,hrs:[],al:[],x:''};WXE=null;WXT=0;AV.k='';
+  const L=link(),l=lg();if(L)call('esf_sair',{p_tok:L.t},6000);clearTimeout(N.tm);setLink(null);try{for(const k of[KEY,KA,KW,KD])localStorage.removeItem(k)}catch(e){}WX={t:0,at:0,hrs:[],al:[],x:''};WXE=null;WXT=0;AV.k='';
   N.st='';N.at=0;N.fail=0;S=fresh();S.lang=l;WF=null;V.tab='d';V.yr=0;V.au=null;openDay(TD);render(1);
 }
 async function cloudSheet(){
@@ -1470,11 +1488,12 @@ function vHello(){
 }
 
 /* ===== Desenhar ===== */
+let DRAW=0;      // a trocar o ecrã: um campo que ainda tinha o foco avisa que mudou, mas já não é deste dia (ou deste período)
 function render(top){
   if(V.wait&&!halfway()){relog();return}
   const y=window.scrollY,a=document.activeElement,id=a&&a.tagName==='BUTTON'?a.id:'';
   document.documentElement.lang=lg();
-  $('#app').innerHTML=V.load?frame(`<p class="wt"><i class="sp"></i>${t('load')}</p>`):gate()?vAuth():!S.ok?vHello():V.tab==='d'?vDay():V.tab==='m'?(V.yr?vYear():vMonth()):V.tab==='w'?vWin():vMore();
+  const h=V.load?frame(`<p class="wt"><i class="sp"></i>${t('load')}</p>`):gate()?vAuth():!S.ok?vHello():V.tab==='d'?vDay():V.tab==='m'?(V.yr?vYear():vMonth()):V.tab==='w'?vWin():vMore();DRAW=1;$('#app').innerHTML=h;DRAW=0;
   if($('#fd')){upd();fit()}if($('#fw')){updWin();fit()}
   window.scrollTo(0,top?0:y);
   if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement)e.focus({preventScroll:true})}
@@ -1587,7 +1606,7 @@ const ACT={
   year:()=>{V.yr=V.yr?0:1;render(1)},yr:v=>{const y=V.y+ +v;if(y>=Y0&&y<=Y1){V.y=y;render()}},
   gomon:v=>{V.m=+v;V.yr=0;render(1)},
   type:v=>{if(F.t===v)return;F.t=v;F.err=null;render()},
-  also:()=>{F.also=!F.also;F.err=null;render()},
+  also:()=>{F.also=!F.also;F.err=null;render()},holx:()=>{F.t='F';F.also=true;F.err=null;render()},
   pz:(v,b)=>{const i=+b.dataset.n;if(v==='o'){F.po[i]=1;render();const e=$('#p'+i);if(e){e.focus();e.select()}return}F.po[i]=0;F.p[i][2]=+v;render()},
   addp:()=>{F.p.push(['','',0]);render()},delp:v=>{F.p.splice(+v,1);F.po={};F.err=null;render()},
   note:()=>{F.nn=true;render();const e=$('#nt');if(e)e.focus()},
@@ -1596,10 +1615,10 @@ const ACT={
   wnew:()=>{openWin();render(1)},wedit:v=>{openWin(v);render(1)},wcancel:async()=>{if(await leave())render(1)},wpdf:()=>doWin(0),wshare:()=>doWin(1),
   wtg:v=>{WF[v]=WF[v]?0:1;render()},wpl:v=>{WF.l=WF.l===v?'':v;render()},
   wst:(v,b)=>{const k=b.dataset.k,n=bags(WF[k]),x=Math.max(0,Math.min(999,(isNaN(n)?0:n)+ +v));WF[k]=bs(x);if(+v>0&&x>0)WF.s=1;render()},
-  wdel:async()=>{const f=WF,w=S.win[f.i];if(!w)return;if(await ask({h:t('wdelq'),x:t('wdelx',dw(w.d),w.a,w.b),b:[['1',t('yesdel'),'red'],['',t('cancel')]]})&&commit(s=>{delete s.win[f.i]})){WF=null;render(1);toast(t('deleted'))}},
+  wdel:async()=>{const f=WF,w=S.win[f.i];if(!w)return;if(await ask({h:t('wdelq'),x:t('wdelx',dw(w.d),w.a,w.b),b:[['1',t('yesdel'),'red'],['',t('cancel')]]})){const z=S.win[f.i];if(z&&asWin(z)!==asWin(w)){openWin(f.i);render(1);toast(t('clr'),1);return}if(commit(s=>{delete s.win[f.i]})){WF=null;render(1);toast(t('deleted'))}}},
   wper:v=>{const p=V.wp;if(p.k==='s'){const y=p.y+ +v;if(y>=Y0&&y<Y1)V.wp={k:'s',y}}else{const m=p.y*12+p.m+ +v,y=Math.floor(m/12);if(y>=Y0&&y<=Y1)V.wp={k:'m',y,m:m-y*12}}render()},
   wkind:v=>{const p=V.wp;if(v===p.k)return;if(v==='s')V.wp={k:'s',y:p.m>=6?p.y:p.y-1};else{const s=winSpan(p);V.wp=TD>=s[0]&&TD<=s[1]?{k:'m',y:+TD.slice(0,4),m:+TD.slice(5,7)-1}:{k:'m',y:p.y,m:11}}render()},
-  snooze:()=>{commit(s=>{s.bz=Date.now()+7*864e5});render()},
+  snooze:()=>{commit(s=>{s.bz=Date.now()+7*864e5});render()},vlater:()=>{commit(s=>{s.vz=Date.now()+7*864e5});render()},
   lang:v=>{const n=$('#hn')||$('#au_n'),p=$('#au_p'),w=p&&p.value;if(n)V.nm=n.value;if(S.ok)commit(s=>{s.lang=v});else S.lang=v;render();avSync();const q=$('#au_p');if(q&&w)q.value=w},
   sheet:v=>{const a=v.split('|');SHEET[a[0]](a[1])},govac:v=>SHEET.vac(v),cloud:()=>cloudSheet(),out:()=>logout(),
   gomiss:v=>go('m',()=>{const a=pk(v);V.y=a[0];V.m=a[1]}),
@@ -1614,7 +1633,7 @@ const INP={
   n:e=>{F.n=e.value;NCH.forEach((x,i)=>{const b=$('#nc'+i);if(b)b.setAttribute('aria-pressed',F.n.indexOf(x)>=0)});upd()},to:e=>{F.to=e.value;upd()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f)f(b.dataset.v,b)});
-const typed=e=>{const d=e.target.dataset;if(!d)return;if(/^(au_p|au_n|hn)$/.test(e.target.id)){e.target.removeAttribute('aria-invalid');const x=$('#ae');if(x)x.hidden=true;return}if(d.i&&INP[d.i])INP[d.i](e.target,+d.n);else if(d.w&&WF){WF[d.w]=e.target.value;updWin();if(e.target.type==='time')fit()}};
+const typed=e=>{const d=e.target.dataset;if(!d||DRAW)return;if(/^(au_p|au_n|hn)$/.test(e.target.id)){e.target.removeAttribute('aria-invalid');const x=$('#ae');if(x)x.hidden=true;return}if(d.i&&INP[d.i])INP[d.i](e.target,+d.n);else if(d.w&&WF){WF[d.w]=e.target.value;updWin();if(e.target.type==='time')fit()}};
 document.addEventListener('input',typed);document.addEventListener('change',typed);
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='fd'){if(F.rec&&!dirty())return;saveDay()}
@@ -1623,22 +1642,54 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='fh'){const q=$('#hn'),n=q.value.trim();if(!n){q.focus();q.setAttribute('aria-invalid','true');return}if(commit(s=>{s.name=n;s.lang=lg();s.ok=1;if(LIGA)s.skip=1})){q.blur();BAD=0;V.local=0;V.tab='d';openDay(TD);render(1);keep();editSched()}}
 });
 window.addEventListener('beforeunload',e=>{if(!gate()&&!DLG&&halfway()){e.preventDefault();e.returnValue=''}});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(S&&S.ok&&!DLG&&!gate()&&(V.tab==='s'||(V.tab==='d'&&!dirty())))render()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(S&&S.ok&&(V.tab==='s'||V.tab==='d'))fromNet()});
 window.addEventListener('appinstalled',()=>{BIP=null;toast(t('insok'))});
 /* Outro separador gravou: mostrar o que lá está, sem tocar no que está a meio de ser escrito. Se saiu, sai-se aqui também. */
 window.addEventListener('storage',e=>{
   if((e.key===KL||e.key===KEY)&&e.newValue===null&&S.on){location.reload();return}
   if(e.key===KL&&e.newValue&&gate()===false&&!S.on){location.reload();return}
-  if(e.key!==KEY)return;const o=read();if(!o)return;const d=S.ok&&(V.tab==='d'&&dirty());S=o;if(!d)openDay(V.k);if(!DLG&&!WF)render();
+  if(e.key!==KEY)return;const o=read();if(!o)return;S=o;fromNet();
 });
-/* A app pode ficar aberta de um dia para o outro. */
-function newDay(){const n=today();if(n===TD)return;const was=TD;TD=n;if(!S.ok||DLG||WF)return;if(V.k===was&&!dirty())openDay(n);render()}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});window.addEventListener('pageshow',newDay);window.addEventListener('focus',newDay);setInterval(newDay,30000);
+/* ===== A meio de escrever =====
+   Muitas vezes o telemóvel fecha a app em segundo plano. Horas, notas ou um registo do Winter por acabar ficam guardados ao sair e, ao abrir outra vez (até 2 dias depois), continua-se dali.
+   É só deste telemóvel, nunca segue para a internet, e sai ao guardar, ao desistir ou ao sair da conta */
+const KD='esf.meio',wrote=()=>{if(!dirty())return false;const a=JSON.parse(F.base),b=JSON.parse(sig());return a[2]!==b[2]||(b[1].length>0&&JSON.stringify(a[1])!==JSON.stringify(b[1]))||(!!b[3]&&b[3]!==F.k)};
+function draft(){
+  let d=null;if(S&&V&&S.ok&&!gate()&&!V.load)d=V.tab==='d'&&wrote()?{f:{k:F.k,t:F.t,p:F.p,also:F.also,n:F.n,to:F.to,src:F.src}}:V.tab==='w'&&WF&&winSig()!==WF.base?{w:WF}:null;
+  try{if(d)localStorage.setItem(KD,JSON.stringify(Object.assign({t:Date.now()},d)));else localStorage.removeItem(KD)}catch(e){}
+}
+function undraft(){
+  let o=null;try{o=JSON.parse(localStorage.getItem(KD)||'null');localStorage.removeItem(KD)}catch(e){}
+  if(!obj(o)||!(Math.abs(Date.now()-o.t)<1728e5)||!S.ok||gate())return false;const w=o.w,f=o.f;
+  if(obj(w)&&WID_.test(w.i)){
+    if(!w.ed===!!S.win[w.i])return false;openWin(w.ed?w.i:'');WF.i=w.i;for(const k of['d','a','b','l','x','z','n'])if(typeof w[k]==='string')WF[k]=w[k].slice(0,120);for(const k of['c','s'])WF[k]=w[k]?1:0;if(w.ed&&typeof w.src==='string')WF.src=w.src;
+    if(winSig()===WF.base){WF=null;return false}openDay(TD);V.tab='w';return true;
+  }
+  if(obj(f)&&isDay(f.k)&&TY.indexOf(f.t)>=0&&Array.isArray(f.p)){
+    openDay(f.k);const p=f.p.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='string').slice(0,4).map(x=>[x[0].slice(0,5),x[1].slice(0,5),Math.round(nr(x[2],0,600,0))]);
+    if(F.work||f.t==='W'){F.t=f.t;if(p.length)F.p=p;F.also=!!f.also;F.n=str(f.n,120);F.nn=F.nn||!!F.n;if(isDay(f.to))F.to=f.to;if(typeof f.src==='string')F.src=f.src;if(dirty())return true}
+  }
+  return false;
+}
+
+/* A app pode ficar aberta de um dia para o outro. Quem volta a ela noutro dia (AWAY) encontra-a como se a abrisse de novo: no dia de hoje, no mês de hoje.
+   À vista, só avança o que estava em «hoje»; o que se está a escrever nunca muda sozinho */
+let AWAY=0;
+function newDay(){
+  const n=today();if(n===TD)return;const was=TD,a=pk(was),b=pk(n);TD=n;if(!S.ok)return;
+  if(AWAY&&!DLG){const e=document.activeElement;if(e&&/^(INPUT|SELECT)$/.test(e.tagName))e.blur()}      // um campo que ficou escolhido na véspera não prende o ecrã no dia velho
+  if((AWAY||V.tab!=='m')&&V.y===a[0]&&V.m===a[1]){V.y=b[0];V.m=b[1]}
+  if((AWAY||V.tab!=='w')&&V.wp.k==='m'&&V.wp.y===a[0]&&V.wp.m===a[1])V.wp={k:'m',y:b[0],m:b[1]};
+  if(AWAY||V.k===was){if(V.tab!=='d')openDay(n);else if(!dirty())V.nk=n}      // no «Dia», só muda quando o ecrã se redesenhar: o que se vê e o que se guarda são sempre o mesmo dia
+  if(WF&&!WF.ed&&winSig()===WF.base&&!DLG&&!hold()){openWin();render()}
+  fromNet();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){AWAY=1;draft()}else{try{localStorage.removeItem(KD)}catch(e){}newDay();AWAY=0}});window.addEventListener('pagehide',draft);window.addEventListener('pageshow',newDay);window.addEventListener('focus',newDay);setInterval(newDay,30000);
 
 /* Tocar num aviso abre logo a página certa: #w = Winter, #d-2026-12-17 = esse dia */
 const spot=h=>{const m=/^#(?:(w)|d-(\d{4}-\d\d-\d\d))$/.exec(h||'');return m&&(m[1]||isDay(m[2]))?m:null};
 function takeHash(){let h='';try{h=location.hash;if(h.length>1)history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}return spot(h)}
-function goTo(m){if(!m||!S.ok||gate())return;if(DLG)DLG('');setTimeout(()=>{if(DLG)return;if(m[1]){if(V.tab!=='w')go('w')}else if(V.tab!=='d'||V.k!==m[2])go('d',()=>openDay(m[2]))},0)}
+function goTo(m){if(!m||!S.ok||gate())return;if(DLG)DLG('');newDay();setTimeout(()=>{if(DLG)return;if(m[1]){if(V.tab!=='w')go('w')}else if(V.tab!=='d'||V.k!==m[2])go('d',()=>openDay(m[2]))},0)}
 window.addEventListener('hashchange',()=>goTo(takeHash()));
 /* Versão nova no GitHub: ao voltar à app, se nada estiver a meio, entra sozinha. Uma tentativa por versão de cada vez que a app é aberta */
 let UPT=Date.now();const verN=v=>{const q=String(v).split('.');return(+q[0]||0)*1e6+(+q[1]||0)*1e3+(+q[2]||0)};
@@ -1652,7 +1703,7 @@ async function newer(){
     if(!calm())return;sessionStorage.setItem('esf.nv',m[1]);location.reload();
   }catch(e){}
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!S)return;newer();wxTick();if(V.tab==='s'&&!DLG)render()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!S)return;newer();wxTick();if(V.tab==='s')fromNet()});
 setInterval(()=>{if(S&&!document.hidden){wxTick();if(V.tab==='d'&&WX.t)wxShow()}},3e5);
 
 function start(){
@@ -1660,7 +1711,7 @@ function start(){
   const at=takeHash();try{if(history.state)history.replaceState(null,'')}catch(e){}    // página recarregada: começa-se do princípio
   wxLoad();
   const a=pk(TD),L=link();let lost=0;if(LIGA&&L){N.at=L.at||0;N.st='wait';if(!S.on||!S.ok){lost=!S.ok;join(S);S.ok=1;BAD=0;again0();keepS(S)}}
-  V={tab:'d',k:TD,y:a[0],m:a[1],yr:0,wp:{k:'m',y:a[0],m:a[1]},go:0,nm:'',au:null,local:0,load:lost?1:0,wait:0,re:0};openDay(at&&at[2]?at[2]:TD);if(at&&at[1]&&S.ok&&!gate())V.tab='w';render();if(lost)first();else later(50);
+  V={tab:'d',k:TD,y:a[0],m:a[1],yr:0,wp:{k:'m',y:a[0],m:a[1]},go:0,nm:'',au:null,local:0,load:lost?1:0,wait:0,re:0,nk:''};const dr=!lost&&undraft();if(!dr){openDay(at&&at[2]?at[2]:TD);if(at&&at[1]&&S.ok&&!gate())V.tab='w'}render();if(dr){toast(t('cont'));if(at)goTo(at)}if(lost)first();else later(50);
   try{
     const p=location.origin+location.pathname,m={id:p,name:'ESF Horas',short_name:'ESF Horas',description:'App privada para apontar horas de trabalho',lang:'pt-PT',start_url:p,scope:p,display:'standalone',background_color:'#eef2ff',theme_color:'#ffffff',icons:ICONS};
     if(/^http/.test(p)){const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l)}
